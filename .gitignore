@@ -1,0 +1,35 @@
+# ALLOW-LIST: everything in this folder is ignored unless listed below, so personal files (config.yaml with
+# API keys and passwords, résumé, stored answers, applied lists, logs, notes, inbox data, backups) can never be
+# committed by accident. To publish a new file, add a "!" line for it.
+/*
+
+!/.gitignore
+!/LICENSE
+!/README.md
+!/SETUP.md
+!/EXTERNAL_JOBS_PIPELINE.md
+!/requirements.txt
+!/config.example.yaml
+!/run_pipeline.sh
+
+# code and tests
+!/*.py
+!/_runners/
+!/dashboard_app/
+!/examples/
+!/fixtures/
+!/docs/
+
+# public data: employer job-board lists (nothing personal)
+!/ats_companies.json
+!/ats_companies_india.json
+!/workable_accounts.json
+!/jobgether_companies.json
+!/remoterocketship_companies.json
+
+# never, even inside allowed folders
+**/__pycache__/
+*.pyc
+.DS_Store
+config.yaml
+.chrome-cdp-profile/

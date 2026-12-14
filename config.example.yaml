@@ -1,0 +1,248 @@
+# ============================================================
+# CONFIG TEMPLATE — copy to config.yaml and fill in YOUR values.
+# config.yaml is gitignored (never commit it; it holds your API keys & PII).
+#   1) openaiApiKey: your OpenAI key   (anthropicApiKey too, if you use Claude for the apply agent)
+#   2) email/password: your LinkedIn login (only the legacy Easy-Apply bot uses these)
+#   3) textResume + uploads.resume: paths to your resume (.txt and .pdf)
+#   4) personalInfo / experience / eeo: your details
+#   5) jobPreferences.criteria: YOUR fit rubric   6) positions/locations/sources
+# See SETUP.md for the full walkthrough.
+# ============================================================
+
+email: you@example.com
+password: YOUR_LINKEDIN_PASSWORD
+openaiApiKey: sk-REPLACE_WITH_YOUR_OPENAI_API_KEY
+anthropicApiKey: sk-ant-REPLACE_WITH_YOUR_ANTHROPIC_KEY   # only needed if browserUseModel is a claude-* model
+disableAntiLock: false
+remote: true
+lessthanTenApplicants: false
+newestPostingsFirst: false
+experienceLevel:
+  internship: false
+  entry: true
+  associate: true
+  mid-senior level: false
+  director: false
+  executive: false
+jobTypes:
+  full-time: true
+  contract: false
+  part-time: false
+  temporary: false
+  internship: false
+  other: false
+  volunteer: false
+date:
+  all time: true
+  month: false
+  week: false
+  24 hours: false
+positions:
+- Machine Learning Engineer
+- AI/ML
+- ML
+- Software Engineer
+- AI Engineer
+- Data Scientist
+- AI Application Engineer
+locations:
+- Remote
+residentStatus: true
+distance: 100
+outputFileDirectory: ./
+sources:
+- indeed
+- remotive
+- remoteok
+- greenhouse
+- lever
+- ashby
+- smartrecruiters
+- recruitee
+- breezy
+resultsWantedPerSearch: 100
+jsonOutputFile: external_jobs.json
+atsCompaniesFile: ats_companies.json
+countryIndeed: USA              # Indeed country. Set to "India" for Hyderabad/Bangalore, etc.
+# ATS-feed (greenhouse/lever/ashby/...) location filter. MUST be a flat list — a
+# nested list (e.g.  - [a, b]) silently matches nothing. City example:
+#   locationKeywords: [hyderabad, bangalore, bengaluru, india, remote]
+locationKeywords: [remote]
+aiWorkers: 20
+jobFitModel: gpt-4.1               # OpenAI model for the AI fit-filter (ai_fit.py). gpt-4o-mini is cheaper but less accurate.
+browserUseModel: gpt-4o           # apply-agent LLM. Claude works best for completing forms: claude-opus-4-8 (top) or
+                                  # claude-sonnet-5 (cheaper). Claude needs anthropicApiKey + pip install 'browser-use[core]'.
+# browserCdpUrl: http://localhost:9222   # (optional) drive your REAL Chrome — launch it with --remote-debugging-port=9222 —
+                                         # to get past ATS bot-walls that serve blank pages to fresh automation browsers.
+jobPreferences:
+  criteria: |
+    Decide APPLY or SKIP using the candidate's resume (in the user message) as the source of truth.
+
+    GUIDING PRINCIPLE: A missed relevant role costs more than a marginal application (every APPLY is reviewed by a human before anything is sent). APPLY by default for anything in or adjacent to the candidate's field, and SKIP only when the role clearly matches a rule below. When genuinely uncertain, APPLY.
+
+    APPLY to individual-contributor roles whose core is in the candidate's field, at ANY seniority (entry through Senior / Staff / Principal / Lead) and REGARDLESS of how many years the posting asks for (do not skip a matching role for a high years number or a senior title). Also APPLY to adjacent roles where the candidate meets even ~half the requirements or has clearly transferable skills.
+
+    SKIP ONLY IF the role clearly is one of these:
+    1) PRIMARILY people-management or executive (Manager / Director / VP / Head managing direct reports). A senior individual-contributor title is NOT management — APPLY to those.
+    2) A NON-ENGINEERING function: sales, marketing, HR / recruiting, finance, non-technical Product/Program/Project Management, pure UX/UI design, or teaching / training.
+    3) A PURE Data / BI Analyst or reporting / dashboard role with no modeling, ML, or coding.
+    4) A HARDWARE / low-level domain the candidate has no background in (embedded / firmware, VLSI / FPGA / ASIC, analog hardware, or robotics / controls that is not ML/CV-centric).
+    5) EXPLICITLY REQUIRES a PhD as a hard requirement, or is a postdoc / pure academic research role.
+    6) A tech stack the candidate does not have and that has no overlap with their field.
+    7) LOCATION / WORK AUTHORIZATION: located outside the candidate's work-eligible region, or requires work authorization the candidate lacks (e.g. "must be authorized to work in the US"). APPLY only to roles the candidate can legally take. >>> ADAPT THIS RULE to the candidate's location and visa status. <<<
+
+    Be decisive. Salary and compensation are NOT reasons to skip.
+companyBlacklist:
+- Your Current Employer
+titleBlacklist:
+- Professor
+posterBlacklist: null
+uploads:
+  resume: /path/to/your_resume.pdf
+checkboxes:
+  driversLicence: true
+  requireVisa: false
+  legallyAuthorized: true
+  certifiedProfessional: false
+  urgentFill: true
+  commute: true
+  remote: true
+  drugTest: true
+  assessment: true
+  securityClearance: false
+  degreeCompleted:
+  - Bachelor's Degree
+  backgroundCheck: true
+universityGpa: 8.0
+salaryMinimum: 0
+currentSalary: 0
+languages:
+  english: Professional
+noticePeriod: 30
+experience:
+  Software Development: 2
+  python: 3
+  Machine Learning: 3
+  Natural Language Processing (NLP): 2
+  default: 1
+  totalYearsExperience: 2          # total years to state on forms
+  tensorflowExperience: 2
+  pytorchExperience: 2
+  generativeAiExperience: 1
+  currentCompensation: 0           # your current annual CTC/salary (used to fill comp fields)
+  expectedCompensation: 0          # your expected annual CTC/salary
+  awsExperience: 0
+personalInfo:
+  Pronouns: Mx.
+  First Name: Your
+  Last Name: Name
+  Phone Country Code: India (+91)
+  Mobile Phone Number: '0000000000'
+  Street address: Your street
+  City: Your City
+  State: Your State
+  Zip: '000000'
+  Linkedin: https://www.linkedin.com/in/your-handle/
+  Website: https://github.com/yourhandle
+  MessageToManager: Hi, I just applied for this role and would be glad to talk about it.
+eeo:
+  gender: prefer not to say
+  race: prefer not to say
+  veteran: prefer not to say
+  disability: prefer not to say
+  citizenship: prefer not to say
+  clearance: prefer not to say
+evaluateJobFit: true
+textResume: /path/to/your_resume.txt
+debug: false                       # true prints the model's APPLY/SKIP reasoning (verbose + more tokens)
+enableCompanySizeFilter: false
+companySizeFilter:
+  startup: true
+  small: true
+  medium: true
+  mediumLarge: true
+  large: true
+  veryLarge: true
+  enterprise: true
+  megaCorp: true
+
+# ------------------------------------------------------------
+# Settings used by the apply pipeline (gh_filler.py / gh_fastpath.py).
+#   emailAddress / emailAppPassword / emailImapHost: a mailbox the pipeline reads for "we got your application"
+#       emails (add emailAppPassword yourself: an app password, never your main one)
+#   workModes / workCities / willingToRelocate: where you will work (remote, hybrid, on-site, and which cities)
+#   payFloorINR / applyBelowPostedPay: skip postings whose stated pay tops out under your floor
+#   experience.currentCompensation*, expectedCompensation*, contractHourlyRateUSD: pay answers on forms
+#   education / employment: education and current-job questions
+#   skipCompanies / perCompanyCapExempt / maxApplicationsPerCompany: who never to apply to, and how often per company
+#   lowestYearsBandCompanies: employers where every "years of experience" band is above yours and you still
+#       want the lowest band picked
+#   answerReviewNotes: your own extra rules for answer_review.py (plain text)
+#   assumeWhenClose: allow the "assume when close" answers (a close-enough years band, a neighbouring tool)
+# ------------------------------------------------------------
+visionDetailLevel: low
+maxHistoryItems: 15
+useVision: true
+flashMode: false
+leanDom: false
+pageExtractionModel: null
+emailImapHost: imap.gmail.com
+emailAddress: you@example.com
+interJobDelaySeconds: 35
+interJobDelayByPlatform:
+  greenhouse: 20
+  lever: 20
+  ashby: 40
+  workable: 35
+  workable_view: 35
+  smartrecruiters: 40
+startImmediately: true
+resumeVariants: {}
+additionalContext: ''
+cdpAutoRelaunch: true
+cdpRecycleEvery: 15
+fallbackModel: claude-sonnet-4-6
+jobTimeoutSeconds: 1200
+cacheProfileInSystemPrompt: false
+fastPathIdentityFill: false
+fastPathBlockLocationMismatch: false
+onlyRolesOpenToIndia: true
+maxRequiredYears: 5
+willingToRelocate: false
+workModes:
+- remote
+- hybrid
+- onsite
+workCities:
+- Your City
+skipCompanies:
+- Example Staffing Co
+applyBelowPostedPay: false
+payFloorINR: 0
+attestAiPolicy: true
+timezoneFallback: closest_overlap
+oneApplicationPerCompany: false
+maxApplicationsPerCompany: 3
+perCompanyWindowDays: 60
+perCompanyCapExempt: []
+education:
+  school: Your University
+  schoolAliases: []
+  degree: Bachelor's Degree
+  discipline: Computer Science
+  startYear: 2020
+  endYear: 2024
+  startMonth: July
+  endMonth: May
+employment:
+  company: Your Current Employer
+  title: Software Engineer
+  startMonth: July
+  startYear: 2024
+  stage: ''
+  current: true
+assumeWhenClose: true
+noTiesToEmployers: true
+referencesConsent: after_offer
+lowestYearsBandCompanies: []
+answerReviewNotes: ''

@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Pipeline</title>
+<style>
+/* Layout: a header with the run status and controls, then five tabs: Home, Setup, Questions, Applications, Activity. */
+:root {
+  --bg: #f5f6f5; --panel: #ffffff; --ink: #1c2422; --muted: #5d6a66; --line: #dde3e1;
+  --accent: #1f6f5c; --accent-soft: #e2efe9; --warn: #a86400; --warn-soft: #fbefd9;
+  --bad: #b23b3b; --bad-soft: #f7e3e3; color-scheme: light;
+  --f-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --f-num: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #121715; --panel: #1a211f; --ink: #e6ebe9; --muted: #98a6a1; --line: #2c3633;
+  --accent: #5cc3a4; --accent-soft: #1d3a32; --warn: #e3a64a; --warn-soft: #3a2d17;
+  --bad: #e07a7a; --bad-soft: #3b2222; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--f-ui); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-inline: 16px; padding-block: 18px 60px; }
+h1 { font-size: 21px; margin: 0; }
+h2 { font-size: 15px; margin: 0 0 10px; }
+h3 { font-size: 13px; margin: 14px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.pill { display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); }
+.pill.idle { background: var(--line); color: var(--muted); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.pill.run .dot { animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .pill.run .dot { animation: none; } }
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin: 14px 0 16px; overflow-x: auto; }
+.tab { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); font: inherit; font-weight: 600; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.count { font-family: var(--f-num); font-size: 11px; background: var(--accent-soft); color: var(--accent); border-radius: 10px; padding: 1px 7px; margin-left: 4px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.kpi .n { font-family: var(--f-num); font-size: 22px; font-variant-numeric: tabular-nums; }
+.kpi .l { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; }
+a.b { display: inline-block; text-decoration: none; }
+button.b, a.b { font: inherit; font-weight: 600; font-size: 13px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+button.b.primary, a.b.primary { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+button.b.danger { border-color: var(--bad); color: var(--bad); }
+button.b:disabled { opacity: .5; cursor: default; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.note { color: var(--muted); font-size: 12.5px; margin: 6px 0 0; }
+.ok { color: var(--accent); font-size: 12.5px; } .err { color: var(--bad); font-size: 12.5px; }
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 14px; }
+label.f { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: var(--muted); min-width: 0; }
+label.f.wide { grid-column: 1 / -1; }
+input[type=text], input[type=email], input[type=number], input[type=password], input[type=url], select, textarea {
+  font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; width: 100%; min-width: 0; }
+textarea { min-height: 70px; resize: vertical; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.checks label { display: inline-flex; gap: 6px; align-items: center; font-size: 13.5px; color: var(--ink); }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding-block: 9px; border-top: 1px solid var(--line); }
+.item:first-child { border-top: 0; padding-top: 0; }
+.item .t { font-weight: 600; overflow-wrap: anywhere; } .item .d { grid-column: 1 / -1; color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+.chip { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 4px; padding: 1px 7px; white-space: nowrap; }
+.chip.ok { background: var(--accent-soft); color: var(--accent); } .chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); } .chip.plain { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+.check { display: flex; gap: 8px; align-items: center; padding: 3px 0; }
+.check .m { width: 18px; text-align: center; font-weight: 700; } .check.done .m { color: var(--accent); } .check.todo .m { color: var(--warn); }
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 12px; border-top: 1px solid var(--line); }
+.q:first-child { border-top: 0; padding-top: 0; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.opt { font: inherit; font-size: 12.5px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 14px; padding: 3px 10px; cursor: pointer; text-align: left; }
+.opt[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.num { font-family: var(--f-num); white-space: nowrap; }
+pre.log { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px; font: 12px/1.45 var(--f-num); max-height: 460px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.savebar { position: sticky; bottom: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; box-shadow: 0 -2px 10px rgba(0,0,0,.06); }
+details summary { cursor: pointer; color: var(--muted); font-size: 12.5px; }
+/* job status tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; }
+.tile { font: inherit; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; cursor: pointer; color: var(--ink); min-width: 0; }
+.tile:hover { border-color: var(--accent); }
+.tile[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
+.tile .n { display: block; font-family: var(--f-num); font-size: 20px; font-variant-numeric: tabular-nums; }
+.tile .l { display: block; color: var(--muted); font-size: 12px; line-height: 1.3; }
+.tile.t-sent .n, .tile.t-active .n { color: var(--accent); } .tile.t-draft .n { color: var(--warn); } .tile.t-failed .n { color: var(--bad); }
+/* activity: runs on the left, the chosen run's progress and events on the right, details in a side drawer */
+.act { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 820px) { .act { grid-template-columns: minmax(0, 1fr); } .runlist { max-height: 210px; } }
+.runlist { padding: 8px; max-height: 720px; overflow-y: auto; }
+.runlist h2 { padding: 6px 8px 0; }
+.runbtn { display: block; width: 100%; text-align: left; font: inherit; background: none; border: 1px solid transparent; border-radius: 6px; padding: 8px 10px; color: var(--ink); cursor: pointer; }
+.runbtn:hover { background: var(--bg); }
+.runbtn[aria-current="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.runbtn .rl { font-weight: 600; font-size: 13px; } .runbtn .rm { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 4px; transition: width .5s; }
+.bar.ind > i { width: 30%; animation: slide 1.6s ease-in-out infinite; }
+.bar.stopped > i { background: var(--warn); }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+@media (prefers-reduced-motion: reduce) { .bar.ind > i { animation: none; width: 100%; opacity: .35; } .bar > i { transition: none; } }
+.rhead { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; }
+.eta { font-family: var(--f-num); font-size: 13px; }
+.stage { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 3px 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.stage:first-child { border-top: 0; }
+.stage .ic { font-weight: 700; text-align: center; color: var(--muted); }
+.stage.done .ic, .stage.running .ic { color: var(--accent); } .stage.stopped .ic { color: var(--warn); }
+.stage.running .ic { animation: pulse 1.2s infinite; }
+@media (prefers-reduced-motion: reduce) { .stage.running .ic { animation: none; } }
+.stage .sl { font-weight: 600; font-size: 13px; } .stage .sr { font-family: var(--f-num); font-size: 12px; color: var(--muted); text-align: right; }
+.stage .bar, .stage .sn { grid-column: 2 / -1; } .stage .sn { color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { font: inherit; font-size: 12.5px; font-weight: 600; background: var(--panel); color: var(--muted); border: 0; border-left: 1px solid var(--line); padding: 5px 10px; cursor: pointer; }
+.seg button:first-child { border-left: 0; }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.evlist { max-height: 640px; overflow-y: auto; margin-top: 10px; border-top: 1px solid var(--line); }
+.ev { display: grid; grid-template-columns: 64px 96px minmax(0, 1fr); gap: 2px 10px; width: 100%; padding: 8px 6px; background: none; border: 0; border-bottom: 1px solid var(--line); font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.ev:hover { background: var(--bg); }
+.ev .et { font-family: var(--f-num); font-size: 12px; color: var(--muted); padding-top: 1px; }
+.ev .tag { justify-self: start; } .ev .es { overflow-wrap: anywhere; } .ev .ed { grid-column: 3; color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .ev { grid-template-columns: 58px minmax(0, 1fr); } .ev .es, .ev .ed { grid-column: 1 / -1; } }
+.scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, .3); z-index: 20; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(660px, 100vw); background: var(--panel); border-left: 1px solid var(--line); z-index: 21; display: flex; flex-direction: column; box-shadow: -10px 0 30px rgba(0, 0, 0, .18); }
+.drawer .dh { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.drawer .dh h2 { margin: 0; overflow-wrap: anywhere; }
+.drawer .db { padding: 4px 16px 40px; overflow-y: auto; }
+dl.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 14px; font-size: 13px; margin: 10px 0; }
+dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere; }
+ul.plain { margin: 4px 0; padding-left: 18px; } ul.plain li { margin: 3px 0; overflow-wrap: anywhere; }
+.drawer td { overflow-wrap: anywhere; font-size: 12.5px; } .req { color: var(--bad); font-weight: 700; }
+/* activity > applications: a mailbox of every attempt */
+.stat button { display: inline-flex; gap: 7px; align-items: center; }
+.stat .sd { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.stat .s-sent .sd, .stat .s-progress .sd { background: var(--accent); } .stat .s-held .sd { background: var(--warn); } .stat .s-failed .sd { background: var(--bad); }
+.stat .cnt { font-family: var(--f-num); font-size: 11px; font-weight: 600; background: var(--bg); color: var(--ink); border-radius: 8px; padding: 0 7px; }
+table.mail td { vertical-align: middle; padding-block: 10px; }
+table.mail td:last-child .b { white-space: nowrap; }
+table.mail .co { display: flex; gap: 10px; align-items: center; font-weight: 600; min-width: 150px; }
+.av { width: 30px; height: 30px; border-radius: 50%; flex: none; display: inline-grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 700; }
+table.mail .why { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); font-size: 12px; margin-top: 2px; overflow-wrap: anywhere; }
+table.mail .sub { display: block; color: var(--muted); font-size: 11.5px; margin-top: 3px; }
+.pager { justify-content: space-between; margin-top: 12px; }
+.b.pg { min-width: 34px; padding-inline: 9px; } .b.pg[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.callout { background: var(--accent-soft); color: var(--ink); border-radius: 6px; padding: 8px 10px; margin: 10px 0; font-size: 13px; }
+.pre { white-space: pre-wrap; }
+.linkbtn { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
+.runfilter { cursor: pointer; border: 1px solid var(--line); font: inherit; font-size: 11.5px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Job Pipeline</h1>
+    <div class="row"><span class="pill idle" id="status"><span class="dot"></span><span id="statusText">Idle</span></span>
+      <button class="b danger" id="stopBtn" hidden>Stop safely</button></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-home">Home</button>
+    <button class="tab" role="tab" id="tab-setup">Setup<span class="count" id="setupCount" hidden></span></button>
+    <button class="tab" role="tab" id="tab-questions">Questions<span class="count" id="qCount">0</span></button>
+    <button class="tab" role="tab" id="tab-apps">Applications</button>
+    <button class="tab" role="tab" id="tab-activity">Activity</button>
+  </div>
+
+  <!-- ===================================================================== HOME -->
+  <section id="p-home" class="stack">
+    <div class="panel" id="setupCard" hidden>
+      <h2>Finish setting up</h2>
+      <div id="checklist"></div>
+      <div class="row" style="margin-top:10px"><button class="b primary" data-go="setup">Open Setup</button></div>
+    </div>
+
+    <div class="panel">
+      <h2>Run</h2>
+      <div class="row">
+        <button class="b primary" data-run="round">Run a full round</button>
+        <button class="b" data-run="find">Find new jobs only</button>
+        <button class="b" data-run="apply">Apply to found jobs</button>
+        <button class="b" data-run="inbox">Check my inbox</button>
+        <button class="b" data-run="handoff">Fill CAPTCHA forms for me</button>
+      </div>
+      <p class="note">A full round finds new jobs that match your preferences, then applies to them. Each application is checked by a second AI and a safety gate before it is sent; anything uncertain waits for you under Questions. Stopping never cuts an application in half.</p>
+      <p class="err" id="runErr"></p>
+    </div>
+
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Your jobs</h2><span class="note" style="margin:0">Click a number to see those jobs</span></div>
+      <div class="tiles" id="homeTiles" style="margin-top:10px"><span class="note">Loading…</span></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="grid2">
+      <div class="panel"><h2>To do from your inbox</h2><div id="todos"><div class="note">Run “Check my inbox” to see messages from employers.</div></div></div>
+      <div class="panel">
+        <h2>Schedule</h2>
+        <div class="checks" style="flex-direction:column;gap:8px">
+          <label><input type="checkbox" id="schRounds"> Run a full round every day at <input type="text" id="schRoundTimes" style="width:130px" placeholder="10:00, 21:00"></label>
+          <label><input type="checkbox" id="schInbox"> Check my inbox every day at <input type="text" id="schInboxTimes" style="width:130px" placeholder="09:00, 18:00"></label>
+          <label>Applications per round <input type="number" id="applyLimit" min="1" max="300" style="width:80px"></label>
+          <label><input type="checkbox" id="notif"> Show Mac notifications</label>
+          <label><input type="checkbox" id="autostart"> Start this dashboard when I log in</label>
+        </div>
+        <div class="row" style="margin-top:10px"><button class="b" id="saveSchedule">Save schedule</button><span id="schMsg"></span></div>
+        <p class="note">Scheduled runs need the Mac switched on and awake. While a run is going, the Mac stays awake by itself.</p>
+      </div>
+    </div>
+    <div class="panel" id="handoffPanel" hidden><h2>Waiting for you in the hand-off browser</h2><div id="handoff"></div>
+      <p class="note">These forms are filled in. In the separate Chrome window, solve the CAPTCHA and press the form's own button. Close a tab to skip it.</p></div>
+  </section>
+
+  <!-- ===================================================================== SETUP -->
+  <section id="p-setup" class="stack" hidden>
+    <div class="panel"><h2>Import or export settings</h2>
+      <p class="note" style="margin-top:0">Already have a settings file (a <code>config.yaml</code> from this pipeline)? Import it to fill this page in one go. Anything the file leaves out stays as it is.</p>
+      <div class="row" style="margin-top:8px"><input type="file" id="importFile" accept=".yaml,.yml,text/yaml,application/x-yaml"><button class="b" id="importBtn">Import</button></div>
+      <div class="checks" style="margin-top:6px">
+        <label><input type="checkbox" id="impSecrets" checked> Also take the API keys and Gmail app password from the file</label>
+        <label><input type="checkbox" id="impCriteria"> Also take the file's AI job-choice instructions</label>
+      </div>
+      <div id="importResult" class="note"></div>
+      <div class="row" style="margin-top:10px"><a class="b" href="/api/export" id="exportLink">Download my settings</a><a class="b" href="/api/export?secrets=1">Download with keys and passwords</a></div>
+      <p class="note">The file without keys is safe to share; the one with keys is not.</p>
+    </div>
+
+    <div class="panel"><h2>About you</h2>
+      <div class="form">
+        <label class="f">First name<input type="text" data-k="personalInfo.First Name"></label>
+        <label class="f">Last name<input type="text" data-k="personalInfo.Last Name"></label>
+        <label class="f">Legal name, if different (as on your ID)<input type="text" data-k="personalInfo.Legal Name" placeholder="used where a form asks for your legal name"></label>
+        <label class="f">Email employers will use<input type="email" data-k="email"></label>
+        <label class="f">Phone country<input type="text" data-k="personalInfo.Phone Country Code" placeholder="India (+91)"></label>
+        <label class="f">Mobile number (10 digits)<input type="text" data-k="personalInfo.Mobile Phone Number"></label>
+        <label class="f">Street address<input type="text" data-k="personalInfo.Street address"></label>
+        <label class="f">City<input type="text" data-k="personalInfo.City"></label>
+        <label class="f">State<input type="text" data-k="personalInfo.State"></label>
+        <label class="f">PIN code<input type="text" data-k="personalInfo.Zip"></label>
+        <label class="f">LinkedIn URL<input type="url" data-k="personalInfo.Linkedin"></label>
+        <label class="f">GitHub or portfolio URL<input type="url" data-k="personalInfo.Website"></label>
+      </div>
+    </div>
+
+    <div class="panel"><h2>Résumé</h2>
+      <div class="row"><input type="file" id="resumeFile" accept="application/pdf,.pdf" aria-label="Choose your résumé PDF"><span id="resumeMsg" class="note"></span></div>
+      <p class="note" id="resumeNow"></p>
+      <h3>Photo (optional)</h3>
+      <div class="row"><input type="file" id="photoFile" accept="image/jpeg,image/png,.jpg,.jpeg,.png" aria-label="Choose a photo"><span id="photoMsg" class="note"></span></div>
+      <p class="note" id="photoNow">Some forms require a headshot. Upload one and it is attached wherever a form asks for a photo; without one those forms wait for you.</p>
+      <p class="note">Choosing a file uploads it straight away. This exact file is attached to every application, and the AI answers questions from its text, so use a simple one-column PDF with real text (not a scan).</p>
+    </div>
+
+    <div class="panel"><h2>Education</h2>
+      <div class="form">
+        <label class="f">College<input type="text" data-k="education.school"></label>
+        <label class="f">Degree<input type="text" data-k="education.degree" placeholder="Bachelor's Degree"></label>
+        <label class="f">Field of study<input type="text" data-k="education.discipline" placeholder="Computer Science"></label>
+        <label class="f">Start year<input type="number" data-k="education.startYear" data-num></label>
+        <label class="f">Graduation year<input type="number" data-k="education.endYear" data-num></label>
+        <label class="f">CGPA (out of 10)<input type="number" step="0.01" data-k="universityGpa" data-num></label>
+      </div>
+    </div>
+
+    <div class="panel"><h2>Work and salary</h2>
+      <div class="form">
+        <label class="f">Current company<input type="text" data-k="employment.company"></label>
+        <label class="f">Current job title<input type="text" data-k="employment.title"></label>
+        <label class="f">Started (month)<input type="text" data-k="employment.startMonth" placeholder="July"></label>
+        <label class="f">Started (year)<input type="number" data-k="employment.startYear" data-num></label>
+        <label class="f">Total years of experience<input type="number" step="0.5" data-k="experience.totalYearsExperience" data-num></label>
+        <label class="f">Notice period (days)<input type="number" data-k="noticePeriod" data-num></label>
+        <label class="f">Current CTC (₹ per year)<input type="number" data-k="experience.currentCompensation" data-num placeholder="1200000"></label>
+        <label class="f">Expected CTC (₹ per year)<input type="number" data-k="experience.expectedCompensation" data-num placeholder="1800000"></label>
+      </div>
+      <p class="note">Your current employer is never applied to.</p>
+    </div>
+
+    <div class="panel"><h2>Job preferences</h2>
+      <div class="form">
+        <label class="f wide">Job titles to search for (comma separated)<input type="text" data-k="positions" data-list placeholder="Software Engineer, Machine Learning Engineer, AI Engineer"></label>
+      </div>
+      <h3>Where</h3>
+      <div class="checks">
+        <label><input type="checkbox" data-mode="onsite"> On-site</label>
+        <label><input type="checkbox" data-mode="hybrid"> Hybrid</label>
+        <label><input type="checkbox" data-mode="remote"> Remote</label>
+      </div>
+      <div class="form" style="margin-top:8px">
+        <label class="f wide">Cities for on-site / hybrid roles (comma separated)<input type="text" data-k="workCities" data-list placeholder="Hyderabad, Bangalore"></label>
+      </div>
+      <p class="note">Spellings like Bengaluru / Bangalore and Hyderabad / Secunderabad are understood. Jobs in other cities are skipped.</p>
+
+      <h3>Seniority</h3>
+      <div class="form">
+        <label class="f">Skip jobs asking for more than this many years<input type="number" data-k="maxRequiredYears" data-num placeholder="no limit"></label>
+      </div>
+      <p class="note">Staff, Principal, Lead and Director titles are skipped whenever a limit is set.</p>
+
+      <h3>Company size</h3>
+      <label class="check" style="font-size:13.5px"><input type="checkbox" data-k="enableCompanySizeFilter" data-bool> Only apply to these company sizes</label>
+      <div class="checks" id="sizes"></div>
+      <label class="check" style="font-size:13.5px"><input type="checkbox" data-k="companySizeIncludeUnknown" data-bool> Keep companies whose size is unknown (most company job boards don't show it)</label>
+
+      <h3>Skip these companies</h3>
+      <div class="form"><label class="f wide">Company names (comma separated)<input type="text" data-k="excludeCompanies" data-list></label></div>
+
+      <h3>Where to look</h3>
+      <div class="checks" id="sources"></div>
+      <p class="note">Company job boards apply directly on the employer's own form. Remote-only boards are skipped when Remote is off.</p>
+
+      <h3>Answers</h3>
+      <label class="check" style="font-size:13.5px"><input type="checkbox" data-k="assumeWhenClose" data-bool> Let the AI answer questions that are close to my profile (instead of asking me)</label>
+      <label class="check" style="font-size:13.5px"><input type="checkbox" data-k="oneApplicationPerCompany" data-bool> Only one application per company</label>
+    </div>
+
+    <div class="panel"><h2>Optional: diversity questions</h2>
+      <div class="form">
+        <label class="f">Gender<select data-k="eeo.gender"><option value="">Prefer not to say</option><option>Female</option><option>Male</option><option>Non-binary</option></select></label>
+        <label class="f">Race / ethnicity<select data-k="eeo.race"><option value="">Prefer not to say</option><option>Asian</option><option>Black or African American</option><option>Hispanic or Latino</option><option>White</option><option>Two or more races</option></select></label>
+        <label class="f">Disability<select data-k="eeo.disability"><option value="">Prefer not to say</option><option>No</option><option>Yes</option></select></label>
+        <label class="f">Veteran<select data-k="eeo.veteran"><option value="">Prefer not to say</option><option>No</option><option>Yes</option></select></label>
+      </div>
+    </div>
+
+    <div class="panel"><h2>Anything else the AI should know</h2>
+      <label class="f wide"><textarea data-k="additionalContext" placeholder="Skills not on the résumé, preferences, facts forms often ask (languages you speak, willingness to travel, etc.)"></textarea></label>
+    </div>
+
+    <div class="panel"><h2>How the AI picks jobs</h2>
+      <p class="note" style="margin-top:0">The AI works in three steps. Only the first has instructions you might want to change:</p>
+      <ol class="note" style="padding-left:18px;margin:6px 0 10px">
+        <li><b>Picking jobs:</b> reads each job description with your résumé and decides apply or skip, using the instructions below.</li>
+        <li><b>Answering form questions:</b> built in. It uses your profile, your résumé, “Anything else the AI should know” and the answers you save under Questions.</li>
+        <li><b>Checking each application before it is sent:</b> built in. Anything doubtful waits for you.</li>
+      </ol>
+      <label class="check" style="font-size:13.5px"><input type="checkbox" id="critAuto"> Write these instructions automatically from my settings</label>
+      <textarea id="criteria" rows="14" style="margin-top:6px;font:12.5px/1.45 var(--f-num)" aria-label="Instructions for picking jobs"></textarea>
+      <div class="row" style="margin-top:8px"><button class="b primary" id="saveCriteria">Save instructions</button><button class="b" id="resetCriteria">Reset to automatic</button><span id="critMsg" class="note"></span></div>
+      <p class="note">Automatic instructions are rewritten every time you save Setup, so they always follow your work mode, cities, seniority and job titles. Your own instructions are kept exactly as you write them.</p>
+    </div>
+
+    <div class="panel"><h2>Gmail and AI keys</h2>
+      <div class="form">
+        <label class="f">Gmail address for verification codes<input type="email" data-k="emailAddress"></label>
+        <label class="f">Gmail app password<input type="password" data-k="emailAppPassword" placeholder="16 letters" autocomplete="off"></label>
+      </div>
+      <p class="note">Some employers email a code before an application goes through; the pipeline reads it from Gmail (read-only). Create an app password at myaccount.google.com → Security → 2-Step Verification → App passwords. The same access powers “Check my inbox”.</p>
+      <div class="row" style="margin-top:6px"><button class="b" id="testGmail">Test Gmail</button><span id="gmailMsg"></span></div>
+      <div class="form" style="margin-top:12px">
+        <label class="f">Anthropic API key<input type="password" data-k="anthropicApiKey" autocomplete="off"></label>
+        <label class="f">OpenAI API key<input type="password" data-k="openaiApiKey" autocomplete="off"></label>
+      </div>
+      <div class="row" style="margin-top:6px"><button class="b" id="testAi">Test AI keys</button><span id="aiMsg"></span></div>
+    </div>
+
+    <div class="savebar"><button class="b primary" id="saveSetup" disabled>Save</button><span id="saveMsg" class="note">Changes are not saved until you press Save.</span></div>
+  </section>
+
+  <!-- ===================================================================== QUESTIONS -->
+  <section id="p-questions" hidden>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Questions only you can answer</h2>
+        <select id="qFilter" aria-label="Which questions"><option value="open">Waiting for me</option><option value="ai">Answered by the AI — review</option></select></div>
+      <p class="note">Your answer is used word for word on every future form that asks the same question.</p>
+      <div id="qlist" style="margin-top:10px"><div class="note">Loading…</div></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== APPLICATIONS -->
+  <section id="p-apps" class="stack" hidden>
+    <div class="panel">
+      <h2>Every job found</h2>
+      <div class="tiles" id="appTiles"></div>
+      <div class="row" style="margin:12px 0 4px">
+        <input type="text" id="aSearch" placeholder="Search company, role or reason" style="flex:1 1 200px" aria-label="Search">
+        <select id="aReply" aria-label="Reply" hidden><option value="">Any reply</option><option value="sent">No reply yet</option><option value="confirmation">Confirmed</option><option value="rejection">Rejected</option><option value="assessment">Assessment</option><option value="interview">Interview</option><option value="offer">Offer</option></select>
+        <span class="note" id="aCount" style="margin:0"></span>
+      </div>
+      <p class="note" id="aHelp" style="margin-bottom:8px"></p>
+      <div class="tablewrap"><table id="apps"><thead><tr><th>Date</th><th>Company</th><th>Role</th><th>Status</th><th>Why / notes</th></tr></thead><tbody></tbody></table></div>
+      <p class="note" id="aMore"></p>
+    </div>
+    <div class="panel"><h2>Why some jobs were not applied to</h2><div id="held"></div></div>
+  </section>
+
+  <!-- ===================================================================== ACTIVITY -->
+  <section id="p-activity" hidden>
+    <div class="seg" role="group" aria-label="Activity view" style="margin-bottom:14px">
+      <button type="button" data-act="apps" aria-pressed="true">Applications</button><button type="button" data-act="runs" aria-pressed="false">Runs</button>
+    </div>
+    <div id="actApps" class="panel">
+      <input type="text" id="hSearch" placeholder="Search by company, role or reason" aria-label="Search applications">
+      <div class="row" style="margin-top:10px">
+        <div class="seg stat" role="group" aria-label="Status" id="hTabs"></div>
+        <select id="hDate" aria-label="Date" style="width:auto"><option value="">Any date</option><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="pick">Pick a date…</option></select>
+        <input type="date" id="hDay" hidden aria-label="Pick a date" style="width:auto">
+        <span id="hRunChip"></span>
+      </div>
+      <div class="tablewrap" style="margin-top:12px"><table id="hTable" class="mail"><thead><tr><th>Company</th><th>Role</th><th>When</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div class="row pager"><span class="note" id="hShowing" style="margin:0"></span><div class="row" id="hPages" style="gap:6px"></div></div>
+      <p class="err" id="hErr"></p>
+    </div>
+    <div class="act" id="actRuns" hidden>
+      <nav class="panel runlist" aria-label="Runs"><h2>Runs</h2><div id="runList"></div></nav>
+      <div class="stack" style="min-width:0">
+        <div class="panel">
+          <div class="rhead"><h2 style="margin:0" id="rhTitle">Nothing has run yet</h2><span id="rhChip"></span></div>
+          <p class="note" id="rhMeta"></p>
+          <p class="err" id="rhErr"></p>
+          <button class="b" id="rhApps" hidden style="margin-top:8px">See this run's applications</button>
+          <div id="rhBarWrap" style="margin-top:12px" hidden>
+            <div class="row" style="justify-content:space-between;margin-bottom:5px"><span class="note" style="margin:0" id="rhPct"></span><span class="eta" id="rhEta"></span></div>
+            <div class="bar" id="rhBar" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+          </div>
+          <div id="stages" style="margin-top:8px"></div>
+          <div class="kpis" id="rhKpis" style="margin-top:12px"></div>
+        </div>
+        <div class="panel">
+          <div class="row" style="justify-content:space-between">
+            <div class="seg" role="group" aria-label="View"><button type="button" data-view="events" aria-pressed="true">Events</button><button type="button" data-view="log" aria-pressed="false">Full log</button></div>
+            <input type="text" id="evSearch" placeholder="Search events (company, role, reason…)" style="flex:1 1 180px;max-width:300px" aria-label="Search events">
+          </div>
+          <div id="evPane">
+            <div class="seg" role="group" aria-label="Show" id="evFilters" style="margin-top:10px"></div>
+            <div class="evlist" id="evList"></div>
+            <div class="row" style="margin-top:8px"><button class="b" id="evMore" hidden>Show older</button><span class="note" id="evCount" style="margin:0"></span></div>
+          </div>
+          <div id="logPane" hidden></div>
+          <p class="err" id="actErr"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
+  <div class="dh"><div style="min-width:0"><h2 id="dTitle"></h2><div class="row" id="dSub" style="margin-top:6px"></div></div><button class="b" id="dClose">Close</button></div>
+  <div class="db" id="dBody"></div>
+</aside>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const api = async (path, body, raw) => {
+  const opt = body === undefined ? {} : { method: "POST", headers: raw ? raw.headers : { "Content-Type": "application/json" }, body: raw ? raw.body : JSON.stringify(body) };
+  const r = await fetch(path, opt); const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || ("HTTP " + r.status)); return j;
+};
+let S = null, O = null;
+
+// ---------------- tabs
+const TABS = ["home", "setup", "questions", "apps", "activity"];
+function show(t) {
+  TABS.forEach(x => { $("tab-" + x).setAttribute("aria-selected", String(x === t)); $("p-" + x).hidden = x !== t; });
+  try { localStorage.setItem("jp-tab", t); } catch (e) {}
+  if (t === "activity") setAct(ACT); else { clearTimeout(A.timer); clearTimeout(H.timer); }
+  if (t === "questions" || t === "apps" || t === "home") loadOverview();
+}
+TABS.forEach(t => $("tab-" + t).addEventListener("click", () => show(t)));
+document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => show(b.dataset.go)));
+
+// ---------------- state
+const SIZES = [["startup","1–10"],["small","11–50"],["medium","51–200"],["mediumLarge","201–500"],["large","501–1,000"],["veryLarge","1,001–5,000"],["enterprise","5,001–10,000"],["megaCorp","10,000+"]];
+const SOURCES = [["Company job boards", [["greenhouse","Greenhouse"],["lever","Lever"],["ashby","Ashby"],["workable","Workable"],["smartrecruiters","SmartRecruiters"],["recruitee","Recruitee"],["breezy","Breezy"],["bamboohr","BambooHR"]]],
+                 ["Job search sites", [["workable_search","Workable search"],["indeed","Indeed"],["linkedin","LinkedIn (no direct application links — rarely useful)"],["google","Google Jobs (returns nothing at the moment)"]]],
+                 ["Remote-only boards", [["remoterocketship","Remote Rocketship"],["jobgether","Jobgether"],["remotive","Remotive"],["remoteok","Remote OK"],["hn_hiring","Hacker News: Who is hiring (finds companies)"]]]];
+(function buildStatic() {
+  const sz = $("sizes");
+  SIZES.forEach(([k, l]) => { const lab = el("label"); const i = el("input"); i.type = "checkbox"; i.dataset.k = "companySizeFilter." + k; i.dataset.bool = "1"; lab.append(i, document.createTextNode(" " + l + " people")); sz.append(lab); });
+  const src = $("sources");
+  SOURCES.forEach(([g, list]) => { const d = el("div"); d.style.width = "100%"; d.append(el("div", "note", g)); const c = el("div", "checks");
+    list.forEach(([k, l]) => { const lab = el("label"); const i = el("input"); i.type = "checkbox"; i.dataset.src = k; lab.append(i, document.createTextNode(" " + l)); c.append(lab); });
+    d.append(c); src.append(d); });
+})();
+
+const get = (o, path) => path.split(".").reduce((a, k) => (a == null ? a : a[k]), o);
+function setPath(o, path, v) { const ks = path.split("."); let a = o; ks.slice(0, -1).forEach(k => { a[k] = a[k] || {}; a = a[k]; }); a[ks[ks.length - 1]] = v; }
+
+function fillSetup() {
+  const c = S.config;
+  document.querySelectorAll("#p-setup [data-k]").forEach(i => {
+    let v = get(c, i.dataset.k);
+    if ("bool" in i.dataset) i.checked = !!v;
+    else if ("list" in i.dataset) i.value = (v || []).join(", ");
+    else i.value = v == null ? "" : v;
+  });
+  if (get(c, "companySizeIncludeUnknown") === undefined) document.querySelector('[data-k="companySizeIncludeUnknown"]').checked = true;
+  const modes = c.workModes || ["remote"];
+  document.querySelectorAll("[data-mode]").forEach(i => i.checked = modes.includes(i.dataset.mode));
+  const srcs = c.roundSources || [];
+  document.querySelectorAll("[data-src]").forEach(i => i.checked = srcs.includes(i.dataset.src));
+  showResume();
+  showPhoto();
+  fillCriteria();
+  $("saveSetup").disabled = false;           // only a FILLED form may be saved (an empty one would wipe the settings)
+}
+function collectSetup() {
+  const patch = {};
+  document.querySelectorAll("#p-setup [data-k]").forEach(i => {
+    let v;
+    if ("bool" in i.dataset) v = i.checked;
+    else if ("list" in i.dataset) v = i.value.split(",").map(x => x.trim()).filter(Boolean);
+    else if ("num" in i.dataset) v = i.value === "" ? null : Number(i.value);
+    else v = i.value.trim();
+    setPath(patch, i.dataset.k, v);
+  });
+  patch.workModes = [...document.querySelectorAll("[data-mode]")].filter(i => i.checked).map(i => i.dataset.mode);
+  if (!patch.workModes.length) patch.workModes = ["onsite"];
+  patch.roundSources = [...document.querySelectorAll("[data-src]")].filter(i => i.checked).map(i => i.dataset.src);
+  patch.personalInfo = patch.personalInfo || {};
+  if (!patch.emailAddress) patch.emailAddress = patch.email;
+  patch.employment = Object.assign(patch.employment || {}, { current: !!(patch.employment && patch.employment.company) });
+  return patch;
+}
+
+function renderHead() {
+  const live = (S.runs || []).find(r => r.alive);
+  const p = $("status");
+  p.className = "pill " + (live || S.outside ? "run" : "idle");
+  $("statusText").textContent = live ? (live.stopping ? "Stopping… " : "Running: ") + live.label
+    : S.outside ? "Running: started outside the dashboard" : "Idle";
+  $("stopBtn").hidden = !live || !!live.stopping;
+  document.querySelectorAll("[data-run]").forEach(b => b.disabled = !!live || !!S.outside);
+  const todo = S.checklist.filter(x => !x.done);
+  $("setupCard").hidden = !todo.length;
+  $("setupCount").hidden = !todo.length; $("setupCount").textContent = String(todo.length);
+  const cl = $("checklist"); cl.textContent = "";
+  S.checklist.forEach(x => { const d = el("div", "check " + (x.done ? "done" : "todo")); d.append(el("span", "m", x.done ? "✓" : "•"), el("span", "", x.label)); cl.append(d); });
+  const st = S.settings;
+  if (!schedDirty) {                      // the 5-second refresh must not undo what is being typed
+    $("schRounds").checked = !!st.rounds.enabled; $("schRoundTimes").value = (st.rounds.times || []).join(", ");
+    $("schInbox").checked = !!st.inbox.enabled; $("schInboxTimes").value = (st.inbox.times || []).join(", ");
+    $("applyLimit").value = st.applyLimit || 60; $("notif").checked = !!st.notifications; $("autostart").checked = !!st.autostart;
+  }
+  if (!$("p-activity").hidden && ACT === "runs") refreshRuns(); else renderRuns();
+}
+let schedDirty = false;
+["schRounds", "schRoundTimes", "schInbox", "schInboxTimes", "applyLimit", "notif", "autostart"].forEach(id =>
+  $(id).addEventListener("input", () => { schedDirty = true; }));
+async function loadState(fillForm) {
+  S = await api("/api/state");
+  renderHead();
+  if (fillForm) fillSetup();
+}
+
+// ---------------- runs
+document.querySelectorAll("[data-run]").forEach(b => b.addEventListener("click", async () => {
+  $("runErr").textContent = "";
+  try { await api("/api/run", { kind: b.dataset.run }); A.pinned = false; ACT = "runs"; await loadState(); show("activity"); }
+  catch (e) { $("runErr").textContent = e.message; }
+}));
+$("stopBtn").addEventListener("click", async () => { const r = await api("/api/stop", {}); $("runErr").textContent = r.message; loadState(); });
+// ---------------- activity: every run, every step (click for the full record), progress and time left
+const A = { run: null, pinned: false, next: 0, events: [], data: null, filter: "all", q: "", view: "events", autoView: true, shown: 300, timer: null, opener: null };
+const SRC = Object.fromEntries(SOURCES.flatMap(([, l]) => l));
+const srcName = k => SRC[k] || k || "";
+const num = x => (x == null || x === "" ? "—" : Number(x).toLocaleString());
+const plural = (n, one, many) => `${num(n)} ${n === 1 ? one : many}`;
+function dur(s) {
+  if (s == null) return "";
+  s = Math.max(0, Math.round(s));
+  if (s < 60) return s + "s";
+  const m = Math.round(s / 60);
+  return m < 60 ? m + " min" : Math.floor(m / 60) + " h " + (m % 60) + " min";
+}
+const clock = t => new Date(t * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+const RUN_STATE = { running: ["Running", "ok"], finished: ["Finished", "plain"], stopped: ["Stopped", "warn"], failed: ["Failed", "bad"] };
+function runChip(state, stopping) {
+  const [t, c] = stopping && state === "running" ? ["Stopping", "warn"] : (RUN_STATE[state] || [state || "?", "plain"]);
+  return el("span", "chip " + c, t);
+}
+function briefLine(b) {
+  if (!b) return "";
+  const p = [];
+  if (b.tried) p.push(`${b.sent} sent`, b.held ? `${b.held} held` : "");
+  if (b.kept != null) p.push(`${b.kept} new jobs`);
+  else if (b.new != null) p.push(`${b.new} to check`);
+  else if (b.searches && !b.tried) p.push(plural(b.searches, "search", "searches"));
+  return p.filter(Boolean).join(" · ");
+}
+function renderRuns() {
+  const box = $("runList"); box.textContent = "";
+  const runs = A.allRuns || S.runs || [];
+  if (!runs.length) { box.append(el("p", "note", "Nothing has run yet. Start a run on Home.")); renderActEmpty(); return; }
+  if (!A.run || !runs.some(r => r.id === A.run) || (!A.pinned && A.run !== runs[0].id)) { selectRun(runs[0].id, false); return; }
+  runs.forEach(r => {
+    const b = el("button", "runbtn"); b.type = "button"; b.setAttribute("aria-current", String(r.id === A.run));
+    const top = el("div", "row"); top.style.justifyContent = "space-between";
+    top.append(el("span", "rl", r.label));
+    if (r.alive || r.state !== "finished") top.append(runChip(r.alive ? "running" : r.state, r.stopping));   // finished = the norm: no badge
+    b.append(top, el("div", "rm", [r.started, briefLine(r.brief)].filter(Boolean).join(" · ")));
+    b.addEventListener("click", () => selectRun(r.id, true));
+    box.append(b);
+  });
+}
+function selectRun(id, byUser) {
+  const runs = A.allRuns || S.runs || [];
+  A.pinned = !!(byUser && runs.length && id !== runs[0].id);
+  if (id !== A.run) {
+    A.run = id; A.next = 0; A.events = []; A.data = null; A.shown = 300; A.autoView = true;
+    $("evList").textContent = ""; $("logPane").textContent = "";
+  }
+  renderRuns();
+  if (!$("p-activity").hidden) pollActivity();
+}
+function renderActEmpty() {
+  $("rhTitle").textContent = "Nothing has run yet"; $("rhChip").textContent = "";
+  $("rhMeta").textContent = "Start a run on Home. Every step shows up here as it happens."; $("rhErr").textContent = "";
+  $("rhBarWrap").hidden = true; $("stages").textContent = ""; $("rhKpis").textContent = "";
+}
+async function pollActivity() {
+  clearTimeout(A.timer);
+  if ($("p-activity").hidden || ACT !== "runs") return;
+  if (!A.run) { renderRuns(); if (!A.run) return; }
+  const rid = A.run;
+  try {
+    const d = await api(`/api/activity?run=${encodeURIComponent(rid)}&since=${A.next}`);
+    if (rid !== A.run) return;
+    $("actErr").textContent = "";
+    const fresh = !A.data || d.events.length;
+    A.data = d; A.next = d.next;
+    if (d.events.length) A.events.push(...d.events);
+    renderRunHead();
+    if (A.autoView) { A.autoView = false; setView(d.run.has_events ? "events" : "log"); }
+    else if (A.view === "events" && fresh) renderEvents();
+    else if (A.view === "log") await loadRunLog();
+  } catch (e) { $("actErr").textContent = e.message; }
+  if (!$("p-activity").hidden && ACT === "runs" && A.data && A.data.run.state === "running") A.timer = setTimeout(pollActivity, 3000);
+}
+function renderRunHead() {
+  const d = A.data, r = d.run, live = r.state === "running", st = d.stages || [];
+  $("rhTitle").textContent = r.label || "Run";
+  $("rhChip").textContent = ""; $("rhChip").append(runChip(r.state, r.stopping));
+  $("rhMeta").textContent = r.old ? `Started ${r.started} · rebuilt from ${r.logs ? "its logs" : "the application record (its log is no longer on disk)"}`
+    : `Started ${r.started} · ${live ? "running for" : "took"} ${dur(r.elapsed)}`;
+  $("rhErr").textContent = r.error ? `Stopped by an error: ${r.error}. The full log is under “Full log”.` : "";
+  $("rhBarWrap").hidden = !st.length;
+  const ind = live && d.overall == null;
+  let pct = d.overall;
+  if (pct == null && !live) {
+    const k = st.filter(s => s.pct != null);
+    pct = r.state === "finished" ? 100 : (k.length ? Math.round(k.reduce((a, s) => a + s.pct, 0) / k.length) : 0);
+  }
+  const bar = $("rhBar");
+  bar.className = "bar" + (ind ? " ind" : "") + (["stopped", "failed"].includes(r.state) ? " stopped" : "");
+  bar.firstElementChild.style.width = ind ? "" : pct + "%";
+  bar.setAttribute("aria-valuenow", ind ? "" : String(pct));
+  $("rhPct").textContent = ind ? "Overall progress" : `Overall progress · ${pct}%`;
+  $("rhEta").textContent = !live ? ({ finished: "done", failed: "failed" }[r.state] || "stopped")
+    : r.stopping ? "stopping at the next safe point"
+    : d.eta != null ? (d.eta_partial ? `at least ${dur(d.eta)} left` : `about ${dur(d.eta)} left`) : "working out the time left…";
+  const box = $("stages"); box.textContent = "";
+  st.forEach(s => {
+    const row = el("div", "stage " + s.state);
+    row.append(el("span", "ic", { done: "✓", running: "●", pending: "○", stopped: "■" }[s.state] || "•"), el("span", "sl", s.label));
+    const parts = [];
+    const unit = n => (n === 1 ? s.unit.replace(/(ch)?es$|s$/, (m, ch) => ch ? "ch" : "") : s.unit);
+    if (s.total != null) parts.push(`${num(s.done)} of ${num(s.total)} ${unit(s.total)}`); else if (s.done) parts.push(`${num(s.done)} ${unit(s.done)}`);
+    if (s.state === "running" && s.eta != null) parts.push(`~${dur(s.eta)} left`);
+    if (s.state === "done" && s.elapsed) parts.push(dur(s.elapsed));
+    if (s.state === "stopped") parts.push("stopped");
+    if (s.state === "pending") parts.push("waiting");
+    row.append(el("span", "sr", parts.join(" · ")));
+    const sind = s.state === "running" && s.pct == null;
+    const b = el("div", "bar" + (sind ? " ind" : "") + (s.state === "stopped" ? " stopped" : "")), i = el("i");
+    if (!sind) i.style.width = (s.pct || 0) + "%";
+    b.append(i); row.append(b);
+    if (s.note) row.append(el("span", "sn", s.note));
+    box.append(row);
+  });
+  const b = d.brief || {}, k = $("rhKpis"); k.textContent = "";
+  const items = [];
+  $("rhApps").hidden = !b.tried;
+  $("rhApps").textContent = `See this run's ${num(b.tried)} application${b.tried === 1 ? "" : "s"}`;
+  $("rhApps").onclick = () => showRunApps(r.id, `${r.label} · ${r.started}`);
+  if (r.old || (!r.has_events && b.tried)) {
+    items.push([b.found, "Results seen"], [b.kept, "New jobs kept"], [b.tried, "Applications tried"], [b.sent, "Sent"],
+               [b.held, "Held for you"], [b.failed, "Failed"], [b.cost ? "$" + b.cost.toFixed(2) : null, "AI cost"]);
+    k.hidden = false;
+    items.filter(([n]) => n != null).forEach(([n, l]) => { const c = el("div", "kpi"); c.append(el("div", "n", typeof n === "number" ? num(n) : n), el("div", "l", l)); k.append(c); });
+    return;
+  }
+  if (r.kind === "find" || r.kind === "round") items.push([b.searches, "Searches and board scans"], [b.found, "Results seen"], [b.new, "New to check"], [b.ai_apply, "AI: worth applying"], [b.ai_skip, "AI: not a fit"]);
+  if (r.kind === "apply" || r.kind === "round") items.push([b.sent, "Sent"], [b.held, "Held for you"], [b.closed, "Closed or passed over"], [b.cost != null ? "$" + b.cost.toFixed(2) : null, "AI cost"]);
+  k.hidden = !Object.keys(b).length;
+  items.forEach(([n, l]) => { const c = el("div", "kpi"); c.append(el("div", "n", typeof n === "number" ? num(n) : (n || "—")), el("div", "l", l)); k.append(c); });
+}
+
+const CAT = { find_plan: "search", search: "search", boards: "search", boards_added: "search", filter: "search", find_done: "search", fit: "ai",
+              apply_start: "apply", application: "apply", apply_skip: "apply", apply_done: "apply", note: "apply" };
+const FILTERS = [["all", "All"], ["search", "Search"], ["ai", "AI decisions"], ["apply", "Applications"], ["problems", "Problems"]];
+const STEP = { queued: "Apply to jobs already found", new: "Apply to the new finds", "": "Apply" };
+const OUTCOME = { submitted: ["Sent", "ok"], deferred: ["Held", "warn"], paused: ["Paused", "plain"], skipped: ["Skipped", "plain"],
+                  duplicate: ["Already sent", "plain"], dead: ["Closed", "plain"] };
+const DROPPED = { duplicate: "seen before", no_external_url: "no direct apply link", blacklisted: "blocked title or company",
+                  title_filtered: "title outside the roles applied to",
+                  size_filtered: "company size", not_open_to_india: "not open to India" };
+const problem = e => !!(e.error || e.problem || (e.kind === "application" && e.outcome === "deferred"));
+function summ(e) {
+  switch (e.kind) {
+    case "find_plan": {
+      const boards = Object.values(e.ats || {}).reduce((a, b) => a + b, 0);
+      return ["Plan", "plain", `Search plan: ${plural(e.searches, "job-site search", "job-site searches")}, ${plural((e.api || []).length, "feed", "feeds")}, ${plural(boards, "company board", "company boards")}`,
+              [(e.positions || []).join(", "), (e.locations || []).join(", ")].filter(Boolean).join(" · ")];
+    }
+    case "search":
+      return e.term === "(feed)"
+        ? ["Feed", e.error ? "bad" : "plain", `${srcName(e.source)} feed → ${e.error ? "failed" : num(e.results) + " roles"}`, e.error || ""]
+        : ["Search", e.error ? "bad" : "plain", `${srcName(e.source)}: “${e.term}” in ${e.location} → ${e.error ? "failed" : num(e.results) + " results"}`, e.error || ""];
+    case "boards":
+      return ["Boards", e.error ? "bad" : "plain", `${srcName(e.source)}: ${num(e.companies)} company boards → ${num(e.roles)} matching roles` +
+              (e.hits_n ? ` at ${num(e.hits_n)} companies` : ""), e.error || ""];
+    case "boards_added":
+      return ["Discovery", "ok", `${plural((e.added || []).length || e.added_n || 0, "new company board", "new company boards")} added — scanned from now on`,
+              Object.entries(e.by_platform || {}).map(([p, n]) => `${srcName(p)} ${n}`).join(" · ")];
+    case "filter":
+      return ["Filter", "plain", `${num(e.raw)} results → ${num(e.candidates)} new jobs to check`,
+              Object.entries(DROPPED).filter(([k]) => e[k]).map(([k, l]) => `${num(e[k])} ${l}`).join(" · ")];
+    case "fit":
+      return [e.verdict === "APPLY" ? "AI: apply" : "AI: skip", e.verdict === "APPLY" ? "ok" : "plain", `${e.company || "?"} — ${e.title || ""}`, e.reason || ""];
+    case "find_done": {
+      const s = e.stats || {};
+      return ["Search done", "ok", `${num(s.kept)} new jobs kept, ${num(s.ai_skipped)} not a fit`, `${num(e.store)} jobs in your list now`];
+    }
+    case "apply_start":
+      return ["Apply", "plain", `${STEP[e.step] || "Apply"}: up to ${num(e.target)} applications (${num(e.companies)} companies waiting)`,
+              e.mode === "SUBMIT" ? "" : "test run: fills forms, sends nothing"];
+    case "application": {
+      const [t, c] = OUTCOME[e.outcome] || [String(e.outcome || "").startsWith("filled") ? "Test fill" : (e.outcome || "?"), "plain"];
+      return [t, c, `#${e.n} ${e.company} — ${e.title}`, e.why || ""];
+    }
+    case "apply_skip": return [e.problem ? "Problem" : "Passed over", e.problem ? "bad" : "plain", `${e.company || "?"}: ${e.reason}`, ""];
+    case "apply_done": return ["Apply done", "ok", `${num(e.submitted)} sent of ${num(e.attempted)} tried`, ""];
+    case "note": return ["Note", e.problem ? "bad" : "plain", e.text || "", ""];
+    default: return [e.kind, "plain", "", ""];
+  }
+}
+function evMatch(e) {
+  if (A.filter === "problems" ? !problem(e) : (A.filter !== "all" && CAT[e.kind] !== A.filter)) return false;
+  return !A.q || JSON.stringify(e).toLowerCase().includes(A.q);
+}
+function renderEvents(reset) {
+  const f = $("evFilters"); f.textContent = "";
+  FILTERS.forEach(([k, l]) => {
+    const c = k === "all" ? A.events.length : A.events.filter(e => k === "problems" ? problem(e) : CAT[e.kind] === k).length;
+    const b = el("button", "", `${l} ${num(c)}`); b.type = "button"; b.setAttribute("aria-pressed", String(A.filter === k));
+    b.addEventListener("click", () => { A.filter = k; A.shown = 300; renderEvents(true); });
+    f.append(b);
+  });
+  const list = $("evList");
+  const keep = !reset && list.scrollTop > 4 ? list.scrollHeight - list.scrollTop : null;   // hold the reader's place
+  list.textContent = "";
+  if (A.data && !A.data.run.has_events) {
+    list.append(el("p", "note", "This run kept no step-by-step record (runs from before this view, inbox checks and CAPTCHA hand-offs). Its full log is under “Full log”."));
+    $("evMore").hidden = true; $("evCount").textContent = ""; return;
+  }
+  const rows = A.events.filter(evMatch), show = rows.slice(-A.shown).reverse();
+  if (!rows.length) list.append(el("p", "note", A.events.length ? "No events match." : "Waiting for the first step…"));
+  const frag = document.createDocumentFragment();
+  show.forEach(e => {
+    const [tag, cls, main, sub] = summ(e);
+    const b = el("button", "ev"); b.type = "button";
+    b.append(el("span", "et", clock(e.t)), el("span", "chip tag " + cls, tag), el("span", "es", main));
+    if (sub) b.append(el("span", "ed", sub));
+    b.addEventListener("click", () => openEvent(e.i, b));
+    frag.append(b);
+  });
+  list.append(frag);
+  if (keep != null) list.scrollTop = list.scrollHeight - keep;
+  $("evMore").hidden = rows.length <= A.shown;
+  $("evCount").textContent = rows.length ? `${num(show.length)} of ${num(rows.length)}, newest first` : "";
+}
+function setView(v) {
+  A.view = v;
+  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
+  $("evPane").hidden = v !== "events"; $("logPane").hidden = v !== "log"; $("evSearch").hidden = v !== "events";
+  if (v === "log") loadRunLog(); else renderEvents(true);
+}
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+$("evSearch").addEventListener("input", () => { A.q = $("evSearch").value.trim().toLowerCase(); A.shown = 300; renderEvents(true); });
+$("evMore").addEventListener("click", () => { A.shown += 300; renderEvents(); });
+async function loadRunLog() {
+  const box = $("logPane"), rid = A.run;
+  try {
+    const d = await api(`/api/runlog?run=${encodeURIComponent(rid)}`);
+    if (rid !== A.run) return;
+    const old = [...box.querySelectorAll("pre")].map(p => [p.scrollTop, p.scrollTop + p.clientHeight >= p.scrollHeight - 20]);
+    box.textContent = "";
+    if (!d.sections.length) box.append(el("p", "note", "No log yet."));
+    d.sections.forEach((s, n) => {
+      box.append(el("h3", "", s.title));
+      if (s.cut) box.append(el("p", "note", `(${num(s.cut)} earlier lines not shown)`));
+      const pre = el("pre", "log"); pre.textContent = s.lines.join("\n") || "(empty)"; box.append(pre);
+      pre.scrollTop = !old[n] || old[n][1] ? pre.scrollHeight : old[n][0];
+    });
+  } catch (e) { box.textContent = e.message; }
+}
+
+// details of one event
+const isWeb = u => /^https?:\/\//i.test(u || "");
+function link(u, t) { if (!isWeb(u)) return document.createTextNode(t || u || ""); const a = el("a", "", t || u); a.href = u; a.target = "_blank"; a.rel = "noopener"; return a; }
+function kv(pairs) {
+  const d = el("dl", "kv");
+  pairs.filter(p => p[1] !== undefined && p[1] !== null && p[1] !== "").forEach(([k, v]) => {
+    d.append(el("dt", "", k)); const dd = el("dd"); if (v instanceof Node) dd.append(v); else dd.textContent = String(v); d.append(dd);
+  });
+  return d;
+}
+function ul(items) { const u = el("ul", "plain"); items.forEach(x => { const li = el("li"); if (x instanceof Node) li.append(x); else li.textContent = x; u.append(li); }); return u; }
+function tbl(heads, rows) {
+  const w = el("div", "tablewrap"), t = el("table"), hr = el("tr"), th = el("thead"), tb = el("tbody");
+  heads.forEach(h => hr.append(el("th", "", h))); th.append(hr);
+  rows.forEach(r => { const tr = el("tr"); r.forEach(c => { const td = el("td"); if (c instanceof Node) td.append(c); else td.textContent = c == null ? "" : String(c); tr.append(td); }); tb.append(tr); });
+  t.append(th, tb); w.append(t); return w;
+}
+const FROM = s => !s ? "" : s.startsWith("rule:") ? "rule: " + s.slice(5) : ({ llm: "AI", candidate: "AI, your call", human: "needs you", ask: "needs you",
+  blank: "left blank", unresolved: "no answer", unsupported: "not supported" }[s] || s);
+function sec(body, title, node) { body.append(el("h3", "", title), node); }
+function detail(e, body) {
+  switch (e.kind) {
+    case "application": {
+      const [t] = OUTCOME[e.outcome] || [e.outcome];
+      body.append(kv([["Result", t + (e.submit_detail ? ` — ${e.submit_detail}` : "")], ["Posting", e.url ? link(e.url, "Open the job posting ↗") : ""],
+        ["Form on", e.platform], ["Location", e.location], ["Questions", `${num(e.filled)} filled of ${num(e.questions)}`],
+        ["Safety gate", e.safe ? "passed" : "not passed"], ["Took", dur(e.seconds)],
+        ["Time per step", Object.entries(e.timings || {}).map(([k, v]) => `${({ prepare: "read the form", open: "open the page", answer: "AI answers", fill: "fill in", check: "check", submit: "submit" })[k] || k} ${dur(v)}`).join(" · ")],
+        ["AI cost", e.cost != null ? "$" + e.cost : ""],
+        ["New questions for you", e.new_questions || ""], ["Stray submits blocked", e.stray_submits || ""]]));
+      if (e.paused || e.skipped) sec(body, "Not opened", el("p", "", e.paused || e.skipped));
+      const held = [...(e.needs_you || []).map(q => `Needs your answer: ${q}`), ...(e.unanswered_required || []).map(q => `Required and unanswered: ${q}`),
+        ...(e.blockers || []).map(b => `${b.q}: ${b.problem}`), ...(e.fill_errors || []).map(x => `Could not fill “${x.q}”: ${x.error}`),
+        ...(e.mismatches || []).map(m => `“${m.q}” did not take the answer: meant ${m.intended}, form shows ${m.on_form}`)];
+      if (held.length) sec(body, e.outcome === "submitted" ? "Notes" : "Why it was not sent", ul(held));
+      if ((e.warnings || []).length) sec(body, "Checker notes (not blocking)", ul(e.warnings.map(w => `${w.q}: ${w.problem}`)));
+      if ((e.your_call || []).length) sec(body, "Answered by the AI on your behalf", ul(e.your_call.map(x => `${x.q} → ${x.answer}${x.note ? ` (${x.note})` : ""}`)));
+      if ((e.legal_waivers || []).length) sec(body, "Legal terms accepted", ul(e.legal_waivers.map(x => `${x.q} → ${x.answer}`)));
+      if ((e.steps || []).length) sec(body, "Email code / SMS", ul(e.steps));
+      if ((e.fields || []).length) sec(body, `Every question on the form (${e.fields.length})`, tbl(["Question", "Answer given", "From", "On the form after filling"],
+        e.fields.map(f => { const q = el("span", "", f.q); if (f.required) q.append(el("span", "req", " *")); return [q, f.answer, FROM(f.from), f.on_form]; })));
+      break;
+    }
+    case "fit":
+      body.append(kv([["Decision", e.verdict === "APPLY" ? "Worth applying" : "Not a fit"], ["Why", e.reason], ["Company", e.company], ["Role", e.title],
+        ["Location", e.location], ["Found on", srcName(e.source)], ["Search", e.term], ["Posted", e.posted], ["Posting", e.url ? link(e.url, "Open ↗") : ""],
+        ["Decided", `job ${num(e.n)} of ${num(e.total)}`]]));
+      if (e.excerpt) { const p = el("pre", "log"); p.textContent = e.excerpt; sec(body, "What the AI read (start of the posting)", p); }
+      break;
+    case "search":
+      body.append(kv([["Site", srcName(e.source)], ["Searched for", e.term === "(feed)" ? "its whole feed" : e.term], ["In", e.location],
+        ["Results", num(e.results)], ["Error", e.error]]));
+      if ((e.sample || []).length) sec(body, `Results (first ${e.sample.length})`, tbl(["Role", "Company", "Location"], e.sample.map(x => [x.title, x.company, x.location])));
+      break;
+    case "boards":
+      body.append(kv([["Board type", srcName(e.source)], ["Company boards scanned", num(e.companies)], ["Matching roles", num(e.roles)], ["Error", e.error]]));
+      if (Object.keys(e.hits || {}).length) sec(body, "Companies with matching roles", tbl(["Company", "Roles"],
+        Object.entries(e.hits).sort((a, b) => b[1] - a[1]).map(([c, n]) => [c, n])));
+      break;
+    case "boards_added":
+      body.append(kv([["Why", "Links collected this round (job sites, feeds, Hacker News) and earlier pointed to these company job boards, which were not scanned before. They are scanned on every round from now on."],
+        ...Object.entries(e.by_platform || {}).map(([p, n]) => [srcName(p), num(n)])]));
+      sec(body, "Boards added", tbl(["Board type", "Company"], (e.added || []).map(x => { const [p, t] = x.split(":"); return [srcName(p), t]; })));
+      break;
+    case "filter":
+      body.append(kv([["Results from every source", num(e.raw)], ...Object.entries(DROPPED).map(([k, l]) => ["Dropped: " + l, num(e[k] || 0)]),
+        ["Left to check", num(e.candidates)], ["AI fit check", e.ai ? "on" : "off (every one kept)"]]));
+      break;
+    case "find_plan":
+      body.append(kv([["Job sites", (e.sites || []).map(srcName).join(", ") || "none"], ["Job titles", (e.positions || []).join(", ")],
+        ["Places", (e.locations || []).join(", ")], ["Searches", num(e.searches)], ["Feeds", (e.api || []).map(srcName).join(", ") || "none"],
+        ["Remote-only boards skipped", (e.skipped_remote_only || []).map(srcName).join(", ")]]));
+      if (Object.keys(e.ats || {}).length) sec(body, "Company job boards", tbl(["Board type", "Companies"], Object.entries(e.ats).map(([s, n]) => [srcName(s), num(n)])));
+      break;
+    case "find_done":
+      body.append(kv([...Object.entries(e.stats || {}).map(([k, v]) => [({ raw: "Results", already_in_store: "Already in your list", kept: "New jobs kept",
+        ai_skipped: "Not a fit (AI)" }[k] || DROPPED[k] || k), num(v)]), ["Jobs in your list now", num(e.store)]]));
+      break;
+    case "apply_start":
+      body.append(kv([["Step", STEP[e.step] || "Apply"], ["Mode", e.mode === "SUBMIT" ? "sends applications" : "test: fills, sends nothing"],
+        ["Up to", num(e.target)], ["Companies waiting", num(e.companies)], ["Postings waiting", num(e.postings)]]));
+      if ((e.queue || []).length) sec(body, "Next in line", tbl(["Company", "Posting"], e.queue.map(x => [x.company, link(x.url, "open ↗")])));
+      break;
+    case "apply_skip":
+      body.append(kv([["Company", e.company], ["Why", e.reason], ["Posting", e.url ? link(e.url, "Open ↗") : ""]]));
+      break;
+    default:
+      body.append(kv(Object.entries(e).filter(([k, v]) => !["i", "t", "pid", "kind"].includes(k) && typeof v !== "object").map(([k, v]) => [k, v])));
+  }
+}
+async function openEvent(i, opener) {
+  let e;
+  try { e = await api(`/api/event?run=${encodeURIComponent(A.run)}&i=${i}`); } catch (err) { $("actErr").textContent = err.message; return; }
+  A.opener = opener;
+  const [tag, cls, main] = summ(e);
+  $("dTitle").textContent = main;
+  const sub = $("dSub"); sub.textContent = "";
+  sub.append(el("span", "chip " + cls, tag), el("span", "note", `${clock(e.t)} · event ${e.i + 1}`));
+  const body = $("dBody"); body.textContent = "";
+  detail(e, body);
+  const raw = el("details"); raw.style.marginTop = "18px";
+  const pre = el("pre", "log"); pre.textContent = JSON.stringify(e, null, 2);
+  raw.append(el("summary", "", "Raw record"), pre); body.append(raw);
+  $("scrim").hidden = false; $("drawer").hidden = false; body.scrollTop = 0; $("dClose").focus();
+}
+function closeDrawer() {
+  $("scrim").hidden = true; $("drawer").hidden = true;
+  if (A.opener && document.contains(A.opener)) A.opener.focus();
+}
+$("dClose").addEventListener("click", closeDrawer);
+$("scrim").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !$("drawer").hidden) closeDrawer(); });
+
+// ---------------- activity > applications: every attempt ever made, like a mailbox (status tabs, search, date, pages)
+const H = { status: "all", q: "", date: "", run: "", runLabel: "", page: 1, timer: null, data: null };
+let ACT = "apps";
+try { ACT = localStorage.getItem("jp-act") || "apps"; } catch (e) {}
+const H_CHIP = { progress: ["In progress", "ok"], sent: ["Sent", "ok"], held: ["Held for you", "warn"], failed: ["Failed", "bad"],
+                 paused: ["Paused", "plain"], skipped: ["Skipped", "plain"], test: ["Test fill", "plain"] };
+function setAct(v) {
+  ACT = v;
+  try { localStorage.setItem("jp-act", v); } catch (e) {}
+  document.querySelectorAll("[data-act]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.act === v)));
+  $("actApps").hidden = v !== "apps"; $("actRuns").hidden = v !== "runs";
+  clearTimeout(A.timer); clearTimeout(H.timer);
+  if (v === "apps") loadHistory();
+  else refreshRuns().then(() => pollActivity());
+}
+document.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", () => setAct(b.dataset.act)));
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function dateRange() {
+  const v = $("hDate").value, today = new Date();
+  const back = n => { const d = new Date(today); d.setDate(d.getDate() - n); return ymd(d); };
+  if (v === "today") return [ymd(today), ymd(today)];
+  if (v === "yesterday") return [back(1), back(1)];
+  if (v === "7" || v === "30") return [back(Number(v) - 1), ymd(today)];
+  if (v === "pick" && $("hDay").value) return [$("hDay").value, $("hDay").value];
+  return ["", ""];
+}
+function when(ts) {
+  const d = new Date(String(ts).replace(" ", "T"));
+  if (isNaN(d)) return ts || "";
+  return d.toLocaleDateString([], { month: "short", day: "numeric" }) + " · " + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+}
+const initials = s => (String(s || "?").replace(/[^A-Za-z0-9 ]/g, " ").trim().split(/\s+/).map(w => w[0]).join("").slice(0, 2) || "?").toUpperCase();
+async function loadHistory() {
+  clearTimeout(H.timer);
+  if ($("p-activity").hidden || ACT !== "apps") return;
+  const [from, to] = dateRange();
+  const qs = new URLSearchParams({ status: H.status, q: H.q, from, to, run: H.run, page: H.page, per: 25 });
+  try { H.data = await api("/api/history?" + qs); $("hErr").textContent = ""; renderHistory(); }
+  catch (e) { $("hErr").textContent = e.message; }
+  const live = (S.runs || []).some(r => r.alive) || S.outside;
+  if (live) H.timer = setTimeout(loadHistory, 8000);          // new attempts appear on their own while a run is going
+}
+function renderHistory() {
+  const d = H.data;
+  const tabs = $("hTabs"); tabs.textContent = "";
+  d.counts.filter(c => c.key === "all" || c.n || c.key === H.status || c.key === "progress").forEach(c => {
+    const b = el("button", "s-" + c.key); b.type = "button"; b.setAttribute("aria-pressed", String(H.status === c.key));
+    b.append(el("span", "sd"), document.createTextNode(c.label), el("span", "cnt", num(c.n)));
+    b.addEventListener("click", () => { H.status = c.key; H.page = 1; loadHistory(); });
+    tabs.append(b);
+  });
+  const chip = $("hRunChip"); chip.textContent = "";
+  if (H.run) {
+    const c = el("button", "chip plain runfilter", `Run: ${H.runLabel} ×`); c.type = "button"; c.title = "Show every run";
+    c.addEventListener("click", () => { H.run = ""; H.runLabel = ""; H.page = 1; loadHistory(); });
+    chip.append(c);
+  }
+  const tb = $("hTable").tBodies[0]; tb.textContent = "";
+  if (!d.rows.length) { const tr = el("tr"); const td = el("td", "note", "No applications match."); td.colSpan = 5; tr.append(td); tb.append(tr); }
+  d.rows.forEach(r => {
+    const tr = el("tr");
+    const co = el("td"); const cw = el("div", "co"); cw.append(el("span", "av", initials(r.company)), el("span", "", r.company || "—")); co.append(cw);
+    const role = el("td"); role.append(el("span", "", r.title || "—")); if (r.why) role.append(el("span", "why", r.why));
+    const [t, cls] = H_CHIP[r.status] || [r.status, "plain"];
+    const st = el("td"); st.append(el("span", "chip " + cls, t), el("span", "sub", r.ats ? r.ats : ""));
+    const act = el("td"); const v = el("button", "b", "View ↗"); v.type = "button"; v.addEventListener("click", () => openItem(r.id, v)); act.append(v);
+    tr.append(co, role, el("td", "num", when(r.ts)), st, act); tb.append(tr);
+  });
+  const a = (d.page - 1) * d.per + 1, b = Math.min(d.total, d.page * d.per);
+  $("hShowing").textContent = d.total ? `Showing ${num(a)} to ${num(b)} of ${num(d.total)}` : "";
+  const pg = $("hPages"); pg.textContent = "";
+  const btn = (label, page, cur, dis) => { const x = el("button", "b pg", label); x.type = "button"; x.disabled = !!dis;
+    if (cur) x.setAttribute("aria-current", "page"); x.addEventListener("click", () => { H.page = page; loadHistory(); }); pg.append(x); };
+  btn("Previous", d.page - 1, false, d.page <= 1);
+  const pages = [...new Set([1, d.page - 1, d.page, d.page + 1, d.pages])].filter(p => p >= 1 && p <= d.pages).sort((x, y) => x - y);
+  pages.forEach((p, i) => { if (i && p - pages[i - 1] > 1) pg.append(el("span", "note", "…")); btn(String(p), p, p === d.page); });
+  btn("Next", d.page + 1, false, d.page >= d.pages);
+}
+let hDebounce = null;
+$("hSearch").addEventListener("input", () => { clearTimeout(hDebounce); hDebounce = setTimeout(() => { H.q = $("hSearch").value.trim(); H.page = 1; loadHistory(); }, 250); });
+$("hDate").addEventListener("change", () => { $("hDay").hidden = $("hDate").value !== "pick"; H.page = 1; if ($("hDate").value !== "pick" || $("hDay").value) loadHistory(); });
+$("hDay").addEventListener("change", () => { H.page = 1; loadHistory(); });
+function showRunApps(id, label) {
+  H.run = id; H.runLabel = label; H.status = "all"; H.page = 1;
+  closeDrawer(); setAct("apps");
+}
+async function openItem(id, opener) {
+  let d;
+  try { d = await api(`/api/history/item?id=${encodeURIComponent(id)}`); } catch (e) { $("hErr").textContent = e.message; return; }
+  if (d.live) { setAct("runs"); selectRun(d.run, true); return; }      // being filled right now: watch it live
+  A.opener = opener;
+  const r = d.row, [t, cls] = H_CHIP[r.status] || [r.status, "plain"];
+  $("dTitle").textContent = `${r.company} — ${r.title}`;
+  const sub = $("dSub"); sub.textContent = "";
+  sub.append(el("span", "chip " + cls, t), el("span", "note", when(r.ts) + (r.ats ? " · " + r.ats : "")));
+  const body = $("dBody"); body.textContent = "";
+  if (d.now) body.append(el("p", "callout", "Now: " + d.now));
+  const why = el("span", "pre", r.reason || "—");
+  const runLink = d.run ? (() => { const x = el("button", "linkbtn", "Open this run"); x.type = "button";
+    x.addEventListener("click", () => { closeDrawer(); setAct("runs"); selectRun(d.run, true); }); return x; })() : (r.run_id || "");
+  body.append(kv([["Result", `${t} (${r.outcome})`], ["Why", why], ["Posting", r.url ? link(r.url, "Open the job posting ↗") : ""],
+    ["Run", runLink], ["Mode", r.mode === "SUBMIT" ? "sends applications" : r.mode], ["Filled by", r.model], ["Fields filled", r.steps],
+    ["AI cost", r.cost ? "$" + r.cost : ""]]));
+  if (d.event) { body.append(el("h3", "", "Full form record")); detail(d.event, body); }
+  if (d.log && d.log.length) {
+    const p = el("pre", "log"); p.textContent = d.log.join("\n");
+    body.append(el("h3", "", "From the run's log"), p, el("p", "note", d.log_file));
+  } else if (!d.event) {
+    body.append(el("p", "note", d.log_file ? "This attempt's lines were not found in its run's log." :
+      "This attempt's log is no longer on disk (logs are kept from Oct 5 on). The reason above is what was recorded."));
+  }
+  const raw = el("details"); raw.style.marginTop = "18px";
+  const pre = el("pre", "log"); pre.textContent = JSON.stringify(r, null, 2);
+  raw.append(el("summary", "", "Raw record"), pre); body.append(raw);
+  $("scrim").hidden = false; $("drawer").hidden = false; body.scrollTop = 0; $("dClose").focus();
+}
+
+// ---------------- activity > runs: every run, old ones rebuilt from logs
+async function refreshRuns() {
+  try { A.allRuns = (await api("/api/runs")).runs; } catch (e) { A.allRuns = A.allRuns || null; }
+  renderRuns();
+}
+
+// ---------------- schedule
+$("saveSchedule").addEventListener("click", async () => {
+  const times = s => s.split(",").map(x => x.trim()).filter(x => /^\d{1,2}:\d{2}$/.test(x)).map(x => x.padStart(5, "0"));
+  try {
+    await api("/api/settings", { rounds: { enabled: $("schRounds").checked, times: times($("schRoundTimes").value) },
+      inbox: { enabled: $("schInbox").checked, times: times($("schInboxTimes").value) },
+      applyLimit: Number($("applyLimit").value) || 60, notifications: $("notif").checked });
+    await api("/api/autostart", { on: $("autostart").checked });
+    $("schMsg").className = "ok"; $("schMsg").textContent = "Saved."; schedDirty = false;
+    loadState();
+  } catch (e) { $("schMsg").className = "err"; $("schMsg").textContent = e.message; }
+});
+
+// ---------------- setup
+$("saveSetup").addEventListener("click", async () => {
+  try { S = await api("/api/config", collectSetup()); fillSetup(); renderHead(); $("saveMsg").className = "ok"; $("saveMsg").textContent = "Saved."; }
+  catch (e) { $("saveMsg").className = "err"; $("saveMsg").textContent = e.message; }
+});
+function showResume() {
+  const r = S.resume;
+  $("resumeNow").textContent = r.exists ? `In use: ${r.name} (uploaded ${r.updated})` : "No résumé uploaded yet.";
+}
+$("resumeFile").addEventListener("change", async () => {        // uploads as soon as a file is chosen
+  const f = $("resumeFile").files[0]; const m = $("resumeMsg");
+  if (!f) return;
+  if (!/\.pdf$/i.test(f.name) && f.type !== "application/pdf") { m.className = "err"; m.textContent = "Choose a PDF file."; return; }
+  m.className = "note"; m.textContent = `Uploading ${f.name}…`;
+  try {
+    const r = await api("/api/resume", null, { headers: { "Content-Type": "application/pdf", "X-Filename": encodeURIComponent(f.name) },
+                                               body: await f.arrayBuffer() });
+    m.className = r.words ? "ok" : "err";
+    m.textContent = r.words ? `Uploaded and saved as ${r.name} (${r.words} words read).`
+                            : `Saved as ${r.name}, but no text could be read from it. Export a text PDF (not a scan) so the AI can read it.`;
+    const st = await api("/api/state");          // refresh only the résumé line and checklist: unsaved edits elsewhere stay
+    S.resume = st.resume; S.checklist = st.checklist; showResume(); renderHead();
+    $("resumeFile").value = "";
+  } catch (e) { m.className = "err"; m.textContent = "Upload failed: " + e.message; }
+});
+function showPhoto() {
+  const p = S.photo || {};
+  $("photoNow").textContent = p.exists ? `In use: ${p.name}. Attached wherever a form asks for a photo.`
+    : "Some forms require a headshot. Upload one and it is attached wherever a form asks for a photo; without one those forms wait for you.";
+}
+$("photoFile").addEventListener("change", async () => {
+  const f = $("photoFile").files[0], m = $("photoMsg");
+  if (!f) return;
+  m.className = "note"; m.textContent = `Uploading ${f.name}…`;
+  try {
+    const r = await api("/api/photo", null, { headers: { "Content-Type": f.type || "application/octet-stream", "X-Filename": encodeURIComponent(f.name) },
+                                              body: await f.arrayBuffer() });
+    m.className = "ok"; m.textContent = `Saved as ${r.name}.`;
+    const st = await api("/api/state"); S.photo = st.photo; showPhoto(); $("photoFile").value = "";
+  } catch (e) { m.className = "err"; m.textContent = "Upload failed: " + e.message; }
+});
+$("testGmail").addEventListener("click", async () => { $("gmailMsg").textContent = "Checking…"; const r = await api("/api/test/gmail", {}); $("gmailMsg").className = r.ok ? "ok" : "err"; $("gmailMsg").textContent = r.message; });
+$("testAi").addEventListener("click", async () => { $("aiMsg").textContent = "Checking…"; const r = await api("/api/test/ai", {}); $("aiMsg").className = r.ok ? "ok" : "err"; $("aiMsg").textContent = r.message; });
+
+// ---------------- AI job-choice instructions
+function fillCriteria() {
+  const custom = !!S.customCriteria;
+  $("critAuto").checked = !custom;
+  $("criteria").value = custom ? (S.criteria || "") : (S.autoCriteria || S.criteria || "");
+  $("criteria").readOnly = !custom;
+  $("resetCriteria").hidden = !custom;
+  $("saveCriteria").hidden = !custom;
+}
+$("critAuto").addEventListener("change", async () => {
+  const m = $("critMsg");
+  if ($("critAuto").checked) {                       // back to automatic
+    try { S = await api("/api/criteria", { custom: false }); fillCriteria(); m.className = "ok"; m.textContent = "Automatic again."; }
+    catch (e) { m.className = "err"; m.textContent = e.message; }
+  } else {                                           // start editing from the current text
+    $("criteria").readOnly = false; $("saveCriteria").hidden = false; $("criteria").focus();
+    m.className = "note"; m.textContent = "Edit the text, then press Save instructions.";
+  }
+});
+$("saveCriteria").addEventListener("click", async () => {
+  const m = $("critMsg");
+  try { S = await api("/api/criteria", { custom: true, text: $("criteria").value }); fillCriteria(); m.className = "ok"; m.textContent = "Saved. Used from the next job search on."; }
+  catch (e) { m.className = "err"; m.textContent = e.message; }
+});
+$("resetCriteria").addEventListener("click", async () => {
+  const m = $("critMsg");
+  try { S = await api("/api/criteria", { custom: false }); fillCriteria(); m.className = "ok"; m.textContent = "Back to automatic."; }
+  catch (e) { m.className = "err"; m.textContent = e.message; }
+});
+
+// ---------------- import a settings file
+$("importBtn").addEventListener("click", async () => {
+  const f = $("importFile").files[0]; const out = $("importResult"); out.textContent = "";
+  if (!f) { out.className = "err"; out.textContent = "Choose a .yaml file first."; return; }
+  const q = `?secrets=${$("impSecrets").checked ? 1 : 0}&criteria=${$("impCriteria").checked ? 1 : 0}`;
+  try {
+    const r = await api("/api/import" + q, null, { headers: { "Content-Type": "application/x-yaml" }, body: await f.text() });
+    S = r.state; fillSetup(); renderHead();
+    out.className = "note";
+    const p = el("p", "ok", r.imported.length ? "Imported: " + r.imported.join(", ") + "." : "Nothing in that file was new.");
+    out.append(p);
+    (r.notes || []).forEach(n => out.append(el("p", "note", n)));
+    if ((r.ignored || []).length) out.append(el("p", "note", "Not used (technical settings this dashboard manages itself): " + r.ignored.slice(0, 20).join(", ") + (r.ignored.length > 20 ? "…" : "")));
+    out.append(el("p", "note", "Check the page, then press Save if you change anything."));
+  } catch (e) { out.className = "err"; out.textContent = e.message; }
+});
+
+// ---------------- overview: numbers, to-dos, questions, applications
+async function loadOverview() {
+  try { O = await api("/api/overview"); } catch (e) { return; }
+  const f = O.funnel || {};
+  const k = $("kpis"); k.textContent = "";
+  [[f.sent || 0, "Applications sent"], [f.sent_7d || 0, "Sent in the last 7 days"], [(f.interview_co || 0) + (f.assessment_co || 0), "Interviews and assessments"],
+   [f.rejected_co || 0, "Rejections"], [(O.questions || []).length, "Questions for you"]].forEach(([n, l]) => {
+    const c = el("div", "kpi"); c.append(el("div", "n", String(n)), el("div", "l", l)); k.append(c); });
+  $("qCount").textContent = String((O.questions || []).length);
+  renderTiles("homeTiles", k => { bucket = k; show("apps"); });
+  const td = $("todos"); td.textContent = "";
+  if (!(O.actions || []).length) td.append(el("div", "note", "Nothing from employers is waiting on you."));
+  (O.actions || []).forEach(a => {
+    const it = el("div", "item"); it.append(el("div", "t", (a.company ? a.company + ": " : "") + a.todo));
+    const right = el("div", "row"); if (a.deadline) right.append(el("span", "chip warn", "Due " + a.deadline));
+    const b = el("button", "b", "Done"); b.addEventListener("click", async () => { b.disabled = true; await api("/api/done", { ids: a.ids }); loadOverview(); });
+    right.append(b); it.append(right);
+    const d = el("div", "d", `${a.kind} · ${String(a.date).slice(0, 10)}`);
+    if (a.link) { const l = el("a", "", " · Open link"); l.href = a.link; l.target = "_blank"; l.rel = "noopener"; d.append(l); }
+    it.append(d); td.append(it);
+  });
+  const ho = O.handoff || [];
+  $("handoffPanel").hidden = !ho.length; $("handoff").textContent = "";
+  ho.forEach(x => { const it = el("div", "item"); it.append(el("div", "t", x.name), el("span", "chip warn", "waiting"));
+    if ((x.needs_you || []).length) it.append(el("div", "d", x.needs_you.join(" · "))); $("handoff").append(it); });
+  renderQuestions(); renderApps();
+  const h = $("held"); h.textContent = "";
+  if (!(O.held || []).length) h.append(el("div", "note", "Nothing held yet."));
+  (O.held || []).forEach(r => { const it = el("div", "item"); it.append(el("div", "t", r.reason), el("span", "chip plain", String(r.n))); h.append(it); });
+}
+const draft = {};
+function renderQuestions() {
+  if (!O) return;
+  const box = $("qlist"); box.textContent = "";
+  const ai = $("qFilter").value === "ai";
+  const list = ai ? (O.inferred || []) : (O.questions || []);
+  if (!list.length) box.append(el("div", "note", ai ? "The AI has not answered anything for you yet." : "No questions are waiting for you."));
+  list.slice(0, 200).forEach(q => {
+    const c = el("div", "q"); c.append(el("div", "t", q.question));
+    const meta = el("div", "note");
+    if (q.decision) meta.append(el("span", "chip warn", "Your decision"), document.createTextNode(" "));
+    meta.append(el("span", "chip " + (q.required_on ? "bad" : "plain"), q.required_on ? `Required on ${q.required_on} form${q.required_on > 1 ? "s" : ""}` : "Optional"),
+      document.createTextNode(" " + (q.asked_by || []).join(", ")));
+    c.append(meta);
+    if (q.decision && q.decision_why) c.append(el("p", "callout", q.decision_why));
+    const cur = draft[q.id] != null ? draft[q.id] : (q.answer || "");
+    const ta = el("textarea"); ta.value = cur; ta.rows = 2; ta.setAttribute("aria-label", "Answer");
+    if ((q.options || []).length) {
+      const opts = el("div", "opts");
+      q.options.forEach(o => { const b = el("button", "opt", o); b.type = "button"; b.setAttribute("aria-pressed", String(cur === o));
+        b.addEventListener("click", () => { draft[q.id] = o; ta.value = o; opts.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", String(x === b))); });
+        opts.append(b); });
+      c.append(opts);
+    }
+    ta.addEventListener("input", () => { draft[q.id] = ta.value; });
+    c.append(ta);
+    const row = el("div", "row"); const b = el("button", "b primary", ai ? "Save correction" : "Save answer"); const msg = el("span", "note");
+    b.addEventListener("click", async () => {
+      const v = ta.value.trim(); if (!v) { msg.className = "err"; msg.textContent = "Type or pick an answer first."; return; }
+      try { await api("/api/answer", { id: q.id, answer: v }); delete draft[q.id]; msg.className = "ok"; msg.textContent = "Saved. Used from the next application on."; }
+      catch (e) { msg.className = "err"; msg.textContent = e.message; }
+    });
+    if (!ai) {          // "never apply to roles that ask this": the pipeline's skip answer, reused on every form
+      const sk = el("button", "b", "Skip roles that ask this"); sk.type = "button";
+      sk.addEventListener("click", async () => {
+        if (!confirm("Skip every role that asks this question? The pipeline will not apply to them.")) return;
+        try { await api("/api/answer", { id: q.id, answer: "__skip__" }); delete draft[q.id]; msg.className = "ok"; msg.textContent = "Done: roles that ask this are skipped from now on."; }
+        catch (e) { msg.className = "err"; msg.textContent = e.message; }
+      });
+      row.append(sk);
+    }
+    row.append(b, msg); c.append(row); box.append(c);
+  });
+}
+$("qFilter").addEventListener("change", renderQuestions);
+const STATUS = { sent: ["Sent", "plain"], confirmation: ["Confirmed", "ok"], rejection: ["Rejected", "bad"], assessment: ["Assessment", "warn"], interview: ["Interview", "warn"], offer: ["Offer", "ok"] };
+const BCHIP = { active: ["Active", "ok"], draft: ["Draft", "warn"], failed: ["Failed", "bad"], paused: ["Paused", "plain"], skipped: ["Skipped", "plain"], other: ["Not automatic", "plain"] };
+const BUCKET_HELP = {
+  collected: "Every job the search kept: it matched your preferences and passed the AI fit check.",
+  active: "Waiting in the queue. The next apply run works through these, newest first (one per company per run).",
+  sent: "Applications sent. Replies are matched from your inbox by “Check my inbox”.",
+  draft: "Filled in but not sent: each waits on an answer only you can give (see Questions), a CAPTCHA, or a fix. A held job is tried again by itself once your answers, your settings or the pipeline change (or after 7 days) — never just to be held the same way again.",
+  failed: "Tried and not sent: the posting had closed, the form errored, or the form never loads (parked after 3 tries in a row; an update to the pipeline tries it again).",
+  paused: "Not open to where you can work (your location rules). They come back if you change those rules.",
+  skipped: "Skipped by your own standing decisions.",
+  other: "Found, but the apply step does not take them: a site it cannot fill, a title outside your roles, or a restriction such as not open to India.",
+};
+let bucket = "collected";
+function renderTiles(boxId, onPick) {
+  const box = $(boxId); box.textContent = "";
+  ((O && O.board) || {}).buckets && O.board.buckets.forEach(b => {
+    const t = el("button", "tile t-" + b.key); t.type = "button";
+    if (boxId === "appTiles") t.setAttribute("aria-pressed", String(bucket === b.key));
+    t.append(el("span", "n", Number(b.n).toLocaleString()), el("span", "l", b.label));
+    t.addEventListener("click", () => onPick(b.key));
+    box.append(t);
+  });
+}
+function renderApps() {
+  if (!O || !O.board) return;
+  renderTiles("appTiles", k => { bucket = k; $("aReply").value = ""; renderApps(); });
+  $("aReply").hidden = bucket !== "sent";
+  $("aHelp").textContent = BUCKET_HELP[bucket] || "";
+  const q = $("aSearch").value.trim().toLowerCase(), rep = $("aReply").value;
+  const rows = (O.board.jobs || []).filter(r => (bucket === "collected" || r.bucket === bucket) && (!rep || r.status === rep)
+    && (!q || (r.company + " " + r.title + " " + r.why).toLowerCase().includes(q)));
+  $("aCount").textContent = `${rows.length.toLocaleString()} job${rows.length === 1 ? "" : "s"}`;
+  const tb = $("apps").tBodies[0]; tb.textContent = "";
+  if (!rows.length) { const tr = el("tr"); const td = el("td", "note", "Nothing here."); td.colSpan = 5; tr.append(td); tb.append(tr); }
+  rows.slice(0, 500).forEach(r => {
+    const tr = el("tr"), co = el("td");
+    if (/^https?:\/\//i.test(r.url)) { const a = el("a", "", r.company || "—"); a.href = r.url; a.target = "_blank"; a.rel = "noopener"; co.append(a); } else co.textContent = r.company || "—";
+    const [t, cls] = r.bucket === "sent" ? (STATUS[r.status] || [r.status, "plain"]) : (BCHIP[r.bucket] || [r.bucket, "plain"]);
+    const s = el("td"); s.append(el("span", "chip " + cls, t));
+    const why = el("td", "note", r.why || ""); why.style.margin = "0";
+    tr.append(el("td", "num", r.date || ""), co, el("td", "", r.title), s, why); tb.append(tr);
+  });
+  $("aMore").textContent = rows.length > 500 ? `Showing the first 500 of ${rows.length.toLocaleString()} — search to narrow it down.` : "";
+}
+$("aSearch").addEventListener("input", renderApps); $("aReply").addEventListener("change", renderApps);
+
+// ---------------- boot
+let first = "home"; try { first = localStorage.getItem("jp-tab") || "home"; } catch (e) {}
+loadState(true).then(() => { show(TABS.includes(first) ? first : "home"); if (S.checklist.some(x => !x.done)) show("home"); });
+setInterval(() => loadState(false).catch(() => {}), 5000);
+setInterval(() => { if (!$("p-home").hidden) loadOverview(); }, 60000);
+})();
+</script>
+</body>
+</html>

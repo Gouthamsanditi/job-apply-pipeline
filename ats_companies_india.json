@@ -1,0 +1,575 @@
+{
+ "generated": "2026-12-02 10:25",
+ "source": "himalayas country=India",
+ "boards": {
+  "ashby": [
+   "pragmatike",
+   "quantum"
+  ],
+  "greenhouse": [
+   "remotepeople",
+   "veramed"
+  ],
+  "lever": [
+   "rise"
+  ]
+ },
+ "companies": {
+  "canonical": {
+   "name": "Canonical",
+   "roles": 40
+  },
+  "drivetrain": {
+   "name": "Drivetrain",
+   "roles": 40
+  },
+  "atlassian": {
+   "name": "Atlassian",
+   "roles": 10
+  },
+  "egnyte": {
+   "name": "Egnyte",
+   "roles": 10
+  },
+  "contxt-io": {
+   "name": "Contxt.io",
+   "roles": 10
+  },
+  "insightsoftware": {
+   "name": "insightsoftware",
+   "roles": 10
+  },
+  "netapp": {
+   "name": "NetApp",
+   "roles": 10
+  },
+  "maropost": {
+   "name": "Maropost",
+   "roles": 10
+  },
+  "xperteez-technology": {
+   "name": "Xperteez Technology",
+   "roles": 90
+  },
+  "fivetran": {
+   "name": "Fivetran",
+   "roles": 10
+  },
+  "dscout": {
+   "name": "Dscout",
+   "roles": 10
+  },
+  "ahead": {
+   "name": "AHEAD",
+   "roles": 50
+  },
+  "coinbase": {
+   "name": "Coinbase",
+   "roles": 80
+  },
+  "major-league-hacking": {
+   "name": "Major League Hacking",
+   "roles": 20
+  },
+  "triocomb": {
+   "name": "TrioComb",
+   "roles": 10
+  },
+  "medfar": {
+   "name": "MEDFAR",
+   "roles": 10
+  },
+  "treasure-ai": {
+   "name": "Treasure AI",
+   "roles": 10
+  },
+  "hire-initiatives-inc": {
+   "name": "Hire Initiatives, Inc.",
+   "roles": 10
+  },
+  "aidaptive": {
+   "name": "Aidaptive",
+   "roles": 20
+  },
+  "raydar": {
+   "name": "Raydar",
+   "roles": 10
+  },
+  "connectwise": {
+   "name": "ConnectWise",
+   "roles": 10
+  },
+  "portcast": {
+   "name": "Portcast",
+   "roles": 10
+  },
+  "micro1": {
+   "name": "micro1",
+   "roles": 50
+  },
+  "pontoonglobal": {
+   "name": "Pontoonglobal",
+   "roles": 10
+  },
+  "twilio": {
+   "name": "Twilio",
+   "roles": 30
+  },
+  "high-5-games": {
+   "name": "High 5 Games",
+   "roles": 20
+  },
+  "numrah": {
+   "name": "Numrah",
+   "roles": 10
+  },
+  "cloud-counselage-pvt-ltd": {
+   "name": "Cloud Counselage Pvt Ltd",
+   "roles": 20
+  },
+  "jumio": {
+   "name": "Jumio",
+   "roles": 30
+  },
+  "trackier": {
+   "name": "Trackier",
+   "roles": 10
+  },
+  "orbitshift-ai": {
+   "name": "Orbitshift.ai",
+   "roles": 10
+  },
+  "h2o-ai": {
+   "name": "h2o.ai",
+   "roles": 10
+  },
+  "pragmatike": {
+   "name": "Pragmatike",
+   "roles": 30
+  },
+  "synthlane-technologies-private-limited": {
+   "name": "Synthlane Technologies Private Limited",
+   "roles": 10
+  },
+  "mercor": {
+   "name": "Mercor",
+   "roles": 190
+  },
+  "blend360": {
+   "name": "Blend360",
+   "roles": 40
+  },
+  "swimlane-llc": {
+   "name": "Swimlane LLC",
+   "roles": 10
+  },
+  "vulcury": {
+   "name": "Vulcury",
+   "roles": 20
+  },
+  "newfold-digital": {
+   "name": "Newfold Digital",
+   "roles": 10
+  },
+  "pavago": {
+   "name": "Pavago",
+   "roles": 30
+  },
+  "highlevel": {
+   "name": "HighLevel",
+   "roles": 60
+  },
+  "thehivecareers": {
+   "name": "TheHiveCareers",
+   "roles": 10
+  },
+  "wonderbotz": {
+   "name": "WonderBotz",
+   "roles": 30
+  },
+  "proximity-works": {
+   "name": "Proximity Works",
+   "roles": 30
+  },
+  "coverforce": {
+   "name": "CoverForce",
+   "roles": 10
+  },
+  "foundever": {
+   "name": "Foundever",
+   "roles": 10
+  },
+  "marcopolo-learning": {
+   "name": "MarcoPolo Learning",
+   "roles": 20
+  },
+  "quantumloopai": {
+   "name": "QuantumLoopAI",
+   "roles": 10
+  },
+  "rustlabs": {
+   "name": "RustLabs",
+   "roles": 10
+  },
+  "architecture-in-motion": {
+   "name": "Architecture in Motion",
+   "roles": 10
+  },
+  "jeeves": {
+   "name": "Jeeves",
+   "roles": 10
+  },
+  "tether-operations-limited": {
+   "name": "Tether Operations Limited",
+   "roles": 20
+  },
+  "cerence": {
+   "name": "Cerence",
+   "roles": 10
+  },
+  "ishir": {
+   "name": "ISHIR",
+   "roles": 20
+  },
+  "jouster": {
+   "name": "Jouster",
+   "roles": 20
+  },
+  "buzzboard-com": {
+   "name": "BuzzBoard",
+   "roles": 10
+  },
+  "winbold": {
+   "name": "Winbold",
+   "roles": 10
+  },
+  "description-ciklum": {
+   "name": "Description Ciklum",
+   "roles": 10
+  },
+  "clanx": {
+   "name": "ClanX",
+   "roles": 20
+  },
+  "jobskeyconsultancy": {
+   "name": "Jobskey Consultancy",
+   "roles": 10
+  },
+  "demandmatrix": {
+   "name": "DemandMatrix",
+   "roles": 20
+  },
+  "lifelancer": {
+   "name": "Lifelancer",
+   "roles": 30
+  },
+  "comscore": {
+   "name": "comscore",
+   "roles": 10
+  },
+  "yassir": {
+   "name": "Yassir",
+   "roles": 20
+  },
+  "saks-off-5th": {
+   "name": "Saks OFF 5TH",
+   "roles": 10
+  },
+  "netomi": {
+   "name": "Netomi",
+   "roles": 20
+  },
+  "aptus-data-labs": {
+   "name": "Aptus Data Labs",
+   "roles": 10
+  },
+  "supersub": {
+   "name": "Supersub",
+   "roles": 10
+  },
+  "oportun": {
+   "name": "Oportun",
+   "roles": 10
+  },
+  "lingaro": {
+   "name": "Lingaro",
+   "roles": 10
+  },
+  "jumpcloud": {
+   "name": "JumpCloud",
+   "roles": 20
+  },
+  "rsa-security": {
+   "name": "RSA Security",
+   "roles": 10
+  },
+  "mariadb": {
+   "name": "MariaDB",
+   "roles": 10
+  },
+  "termgrid-inc": {
+   "name": "Termgrid Inc.",
+   "roles": 20
+  },
+  "onehouse-ai": {
+   "name": "Onehouse.ai",
+   "roles": 10
+  },
+  "bjak": {
+   "name": "Bjak",
+   "roles": 30
+  },
+  "linkedup-career-solutions": {
+   "name": "LinkedUp Career Solutions",
+   "roles": 10
+  },
+  "one-tech-capital": {
+   "name": "One Tech Capital",
+   "roles": 10
+  },
+  "eltropy": {
+   "name": "Eltropy",
+   "roles": 10
+  },
+  "assetintel": {
+   "name": "AssetIntel",
+   "roles": 10
+  },
+  "syfe": {
+   "name": "Syfe",
+   "roles": 10
+  },
+  "letsventure": {
+   "name": "LetsVenture",
+   "roles": 10
+  },
+  "people10-technologies-inc": {
+   "name": "People10 Technologies, Inc.",
+   "roles": 20
+  },
+  "uvation": {
+   "name": "uvation",
+   "roles": 10
+  },
+  "outreach-io": {
+   "name": "Outreach.io",
+   "roles": 20
+  },
+  "tilda-research": {
+   "name": "Tilda Research",
+   "roles": 10
+  },
+  "wynploy": {
+   "name": "Wynploy",
+   "roles": 10
+  },
+  "pradeepit-consulting-services-pvt-ltd": {
+   "name": "PradeepIT Consulting Services Pvt Ltd",
+   "roles": 70
+  },
+  "innocraft": {
+   "name": "InnoCraft",
+   "roles": 10
+  },
+  "the-cool-company": {
+   "name": "The COOL Company",
+   "roles": 10
+  },
+  "csc-generation": {
+   "name": "CSC Generation",
+   "roles": 10
+  },
+  "smarter-codes": {
+   "name": "Smarter.Codes",
+   "roles": 10
+  },
+  "creative-chaos": {
+   "name": "Creative Chaos",
+   "roles": 10
+  },
+  "remote-people": {
+   "name": "RemotePeople",
+   "roles": 10
+  },
+  "dxc-technology": {
+   "name": "DXC Technology",
+   "roles": 10
+  },
+  "wiselywise": {
+   "name": "WiselyWise",
+   "roles": 10
+  },
+  "e-edge-technology-pvt-ltd": {
+   "name": "E Edge Technology Pvt Ltd",
+   "roles": 10
+  },
+  "wise-ai": {
+   "name": "Wise AI",
+   "roles": 10
+  },
+  "tolken": {
+   "name": "Tolken ",
+   "roles": 10
+  },
+  "fusemachines": {
+   "name": "Fusemachines",
+   "roles": 10
+  },
+  "biome-sustainability-ventures": {
+   "name": "Biome Sustainability Ventures",
+   "roles": 10
+  },
+  "globalization-partners": {
+   "name": "Globalization Partners",
+   "roles": 20
+  },
+  "nextgen-invent-corporation": {
+   "name": "Nextgen Invent Corporation",
+   "roles": 20
+  },
+  "inv": {
+   "name": "Invisible Technologies",
+   "roles": 10
+  },
+  "crop-photo": {
+   "name": "Crop.photo",
+   "roles": 10
+  },
+  "rolling-arrays-technologies": {
+   "name": "Rolling Arrays Technologies",
+   "roles": 10
+  },
+  "binance": {
+   "name": "Binance",
+   "roles": 10
+  },
+  "dell": {
+   "name": "dell",
+   "roles": 10
+  },
+  "overture-rede": {
+   "name": "Overture Rede",
+   "roles": 10
+  },
+  "blackhawk-network": {
+   "name": "Blackhawk Network",
+   "roles": 10
+  },
+  "stryker": {
+   "name": "Stryker",
+   "roles": 10
+  },
+  "genesys": {
+   "name": "Genesys",
+   "roles": 10
+  },
+  "marrina-decisions": {
+   "name": "Marrina Decisions",
+   "roles": 10
+  },
+  "bukuwarung": {
+   "name": "BukuWarung",
+   "roles": 10
+  },
+  "aqilea": {
+   "name": "Aqilea",
+   "roles": 10
+  },
+  "jpmorgan-chase-co": {
+   "name": "JPMorgan Chase & Co.",
+   "roles": 10
+  },
+  "satellogic": {
+   "name": "Satellogic",
+   "roles": 10
+  },
+  "precision-medicine-group": {
+   "name": "Precision Medicine Group",
+   "roles": 10
+  },
+  "precision-aq": {
+   "name": "Precision AQ",
+   "roles": 10
+  },
+  "hivex": {
+   "name": "Hivex",
+   "roles": 10
+  },
+  "lumiq-ai": {
+   "name": "Lumiq",
+   "roles": 10
+  },
+  "dysrupit": {
+   "name": "DysrupIT",
+   "roles": 10
+  },
+  "delphic-global": {
+   "name": "Delphic Global",
+   "roles": 10
+  },
+  "avant-digital": {
+   "name": "Avant Digital",
+   "roles": 10
+  },
+  "eton-technologies-private-limited": {
+   "name": "Eton Technologies Private Limited",
+   "roles": 10
+  },
+  "urban-ridge-supplies": {
+   "name": "Urban Ridge Supplies",
+   "roles": 10
+  },
+  "integrichain": {
+   "name": "IntegriChain",
+   "roles": 10
+  },
+  "veramed": {
+   "name": "Veramed",
+   "roles": 10
+  },
+  "itc-worldwide": {
+   "name": "ITC WORLDWIDE",
+   "roles": 10
+  },
+  "mactores": {
+   "name": "Mactores",
+   "roles": 10
+  },
+  "rise-data-labs": {
+   "name": "Rise Data Labs",
+   "roles": 10
+  },
+  "allshore-talent": {
+   "name": "Allshore Talent",
+   "roles": 10
+  },
+  "nagarro": {
+   "name": "Nagarro",
+   "roles": 20
+  },
+  "miratech": {
+   "name": "Miratech",
+   "roles": 10
+  },
+  "quantum-strides-llc": {
+   "name": "Quantum Strides LLC",
+   "roles": 30
+  },
+  "lifted-an-upwork-company": {
+   "name": "Lifted (an Upwork Company)",
+   "roles": 10
+  },
+  "welocalize": {
+   "name": "Welocalize",
+   "roles": 10
+  },
+  "kognitiv-inc": {
+   "name": "Kognitiv Inc.",
+   "roles": 10
+  },
+  "netrix-global": {
+   "name": "Netrix Global",
+   "roles": 10
+  }
+ }
+}

@@ -1,0 +1,270 @@
+email: candidate@example.com
+disableAntiLock: false
+remote: true
+lessthanTenApplicants: false
+newestPostingsFirst: false
+experienceLevel:
+  internship: false
+  entry: true
+  associate: true
+  mid-senior level: false
+  director: false
+  executive: false
+jobTypes:
+  full-time: true
+  contract: false
+  part-time: false
+  temporary: false
+  internship: false
+  other: false
+  volunteer: false
+date:
+  all time: true
+  month: false
+  week: false
+  24 hours: false
+positions:
+- AI Application Engineer
+- Machine Learning Engineer
+- AI Engineer
+- Deep Learning Engineer
+- Data Scientist
+- Computer Vision Engineer
+- Software Engineer
+- LLM Engineer
+- Quantitative Developer
+- C++ Developer
+- Backend Engineer
+- Full Stack Engineer
+- Python Developer
+- Generative AI Engineer
+- Applied AI Engineer
+- MLOps Engineer
+- Forward Deployed Engineer
+- Solutions Engineer
+- AI Deployment Engineer
+- Platform Engineer
+- Sales Engineer
+- Customer Engineer
+- Implementation Engineer
+- Solutions Architect
+- AI Trainer
+- Member of Technical Staff
+- Software Developer
+- Agentic AI Engineer
+locations:
+- Remote
+- Bangalore, India
+- Hyderabad, India
+residentStatus: true
+distance: 100
+outputFileDirectory: ./
+sources:
+- indeed
+- remotive
+- remoteok
+- greenhouse
+- lever
+- ashby
+- smartrecruiters
+- recruitee
+- breezy
+resultsWantedPerSearch: 400
+jsonOutputFile: external_jobs.json
+atsCompaniesFile: ats_companies.json
+countryIndeed: India
+locationKeywords:
+- remote
+aiWorkers: 20
+jobFitModel: gpt-4.1
+browserUseModel: claude-sonnet-5
+visionDetailLevel: low
+maxHistoryItems: 15
+useVision: true
+flashMode: false
+leanDom: false
+pageExtractionModel: null
+emailImapHost: imap.gmail.com
+emailAddress: candidate@example.com
+interJobDelaySeconds: 35
+interJobDelayByPlatform:
+  greenhouse: 20
+  lever: 20
+  ashby: 40
+  workable: 35
+  workable_view: 35
+  smartrecruiters: 40
+jobPreferences:
+  criteria: 'Good fit: software, backend, AI / ML or LLM engineering roles that ask for at most 4 years of experience
+    and are remote, remote-India, or on-site / hybrid in the candidate''s work cities.
+
+    Not a fit: sales, support, QA-only, data-entry or management roles; roles that need 6+ years; on-site roles
+    outside the work cities; roles that require a US / EU work permit the candidate does not have.'
+companyBlacklist: []
+titleBlacklist:
+- Professor
+posterBlacklist: null
+uploads:
+  resume: fixtures/resume.pdf
+checkboxes:
+  driversLicence: true
+  requireVisa: true
+  legallyAuthorized: true
+  certifiedProfessional: false
+  urgentFill: true
+  commute: true
+  remote: true
+  drugTest: true
+  assessment: true
+  securityClearance: false
+  degreeCompleted:
+  - Bachelor's Degree
+  backgroundCheck: true
+universityGpa: 8.1
+salaryMinimum: 3500000
+currentSalary: 1600000
+languages:
+  english: Professional
+noticePeriod: 14
+startImmediately: true
+experience:
+  Software Development: 2
+  C++: 3
+  python: 3
+  Java: 1
+  SQL: 1
+  C#: 2
+  Git: 2
+  Machine Learning: 2
+  Engineering: 2
+  Information Technology: 1
+  Natural Language Processing (NLP): 2
+  default: 1
+  totalYearsExperience: 2
+  generativeAiExperience: 2
+  tensorflowExperience: 2
+  pytorchExperience: 2
+  machineLearningExperience: 2
+  opencvExperience: 2
+  imageProcessingExperience: 2
+  aiModelsExperience: 2
+  numpyExperience: 2
+  pandasExperience: 2
+  apiDevelopmentExperience: 1
+  aspNetExperience: 1
+  awsExperience: 1
+  currentCompensation: 1600000
+  expectedCompensation: 3100000
+  expectedCompensationBase: 2600000
+  expectedCompensationIndia: 2850000
+  currentCompensationVariable: 100000
+  currentCompensationESOP: 300000
+  contractHourlyRateUSD: 20
+personalInfo:
+  Pronouns: Mr.
+  First Name: Alex
+  Last Name: Rao
+  Full Name: Kumar Alex Rao
+  Phone Country Code: '91'
+  Mobile Phone Number: '9000000000'
+  Street address: 1 Example Road
+  City: Hyderabad
+  State: Telangana
+  Zip: '500001'
+  Linkedin: https://www.linkedin.com/in/example
+  Website: https://github.com/example
+  MessageToManager: Hi, I applied for this role and would love to talk about it.
+eeo:
+  gender: Male
+  race: Asian
+  ethnicities:
+  - Indian
+  - South Asian
+  - Asian Indian
+  - Asian
+  transgender: 'No'
+  sexualOrientation: decline
+  lgbtq: 'No'
+  veteran: 'No'
+  disability: 'No'
+  citizenship: India
+  clearance: prefer not to say
+evaluateJobFit: true
+textResume: fixtures/resume.txt
+resumeVariants:
+  fde:
+    titles: forward[- ]deploy|\bfde\b|deploy(ed|ment) engineer|field engineer|solutions? (engineer|architect|consultant)|customer
+      (engineer|architect|solutions)|implementation engineer|(sales|pre-?sales) engineer|professional services engineer|consulting
+      engineer|delivery engineer|demo engineer|integrations? engineer|partner (solutions? )?engineer|onboarding
+      engineer|value engineer|technical (solutions|deployment) engineer|ai (solutions|deployment)
+    resume: fixtures/resume.pdf
+    text: fixtures/resume.txt
+additionalContext: Backend and AI engineer. Builds LLM agents and data pipelines in Python and Go. Prefers small
+  teams, remote or hybrid work, and roles with real production ownership.
+debug: false
+enableCompanySizeFilter: false
+companySizeFilter:
+  startup: true
+  small: true
+  medium: true
+  mediumLarge: true
+  large: true
+  veryLarge: true
+  enterprise: true
+  megaCorp: true
+cdpAutoRelaunch: true
+cdpRecycleEvery: 15
+fallbackModel: claude-sonnet-4-6
+jobTimeoutSeconds: 1200
+cacheProfileInSystemPrompt: false
+fastPathIdentityFill: false
+fastPathBlockLocationMismatch: false
+onlyRolesOpenToIndia: true
+maxRequiredYears: 5
+willingToRelocate: false
+workModes:
+- remote
+- hybrid
+- onsite
+workCities:
+- Hyderabad
+- Bangalore
+skipCompanies:
+- TCS
+- Infosys
+- Wipro
+- HCLTech
+- Tech Mahindra
+- Cognizant
+- Capgemini
+- Accenture
+applyBelowPostedPay: false
+payFloorINR: 1800000
+attestAiPolicy: true
+timezoneFallback: closest_overlap
+oneApplicationPerCompany: false
+maxApplicationsPerCompany: 3
+perCompanyWindowDays: 60
+perCompanyCapExempt:
+- Example Staffing
+education:
+  school: Indian Institute of Technology Example
+  schoolAliases:
+  - IIT Example
+  - Indian Institute of Technology Example
+  degree: Bachelor's Degree
+  discipline: Computer Science
+  startYear: 2020
+  endYear: 2024
+  startMonth: July
+  endMonth: May
+employment:
+  company: Globex Systems, Inc
+  title: Senior Software Engineer
+  startMonth: July
+  startYear: 2024
+  stage: Series A or B
+  current: true
+assumeWhenClose: true
+noTiesToEmployers: true
+referencesConsent: after_offer

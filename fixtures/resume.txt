@@ -1,0 +1,18 @@
+KUMAR ALEX RAO
+Hyderabad, India | candidate@example.com | github.com/example
+
+WORK EXPERIENCE
+• Globex Systems, Inc July 2024 - Present
+  Software Engineer
+  ◦ Built LLM agents that triage support tickets and draft replies; Python, Go, Temporal, PostgreSQL
+  ◦ Added an evaluation harness that replays past tickets before each release
+• Initech Labs May 2023 - July 2023
+  Software Engineering Intern
+  ◦ Wrote data-ingestion jobs in Python and cut a nightly batch from 3 hours to 40 minutes
+
+EDUCATION
+• Indian Institute of Technology Example July 2020 - May 2024
+  Bachelor of Technology, Computer Science and Engineering
+
+SKILLS
+Python, Go, TypeScript, SQL, PostgreSQL, MongoDB, Docker, Temporal, PyTorch, LLM APIs

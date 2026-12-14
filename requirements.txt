@@ -1,0 +1,17 @@
+# Standalone remote-job collector + AI fit-filter + browser-apply pipeline.
+# No LinkedIn / Selenium dependency.
+
+# AI fit-filter + application-question answering (ai_fit.py)
+openai>=1.0.0
+pypdf>=3.0.0
+PyYAML
+
+# Collector (collect_external_jobs.py / discover_ats_tokens.py)
+python-jobspy>=1.1.80
+requests
+pandas
+
+# Phase 2 — auto-apply agent (apply_with_browser_use.py). Heavy (downloads Chromium); optional.
+# Install only if you want automated applying:
+#   pip install browser-use && python -m playwright install chromium
+# browser-use>=0.13

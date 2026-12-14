@@ -1,0 +1,1590 @@
+{
+ "Clario": {
+  "host": "clarioclinical.wd1.myworkdayjobs.com",
+  "website": "https://www.bioclinica.com",
+  "roles": [
+   "Software Developer"
+  ]
+ },
+ "DLS Discovery, LLC": {
+  "host": "ekug.fa.us6.oraclecloud.com",
+  "website": "https://dlsdiscovery.net",
+  "roles": [
+   "Software Engineer II"
+  ]
+ },
+ "Nagarro": {
+  "host": "jobs.smartrecruiters.com",
+  "website": "https://www.nagarro.com",
+  "roles": [
+   "Staff Engineer, SAP ESPP",
+   "Staff Engineer, Machine Learning",
+   "Staff Engineer, ServiceNow ATF",
+   "Senior Staff Engineer",
+   "Associate Principal Engineer, AI Architect",
+   "Senior Staff Engineer, Generative AI"
+  ]
+ },
+ "Hitachi": {
+  "host": "hitachi.wd1.myworkdayjobs.com",
+  "website": "https://www.hitachi.com",
+  "roles": [
+   "Frontend Developer",
+   "Backend Web Developer"
+  ]
+ },
+ "Reap": {
+  "host": "careers.reap.global",
+  "website": "https://careers.reap.global/",
+  "roles": [
+   "Tech Lead, Security and Identity Platform"
+  ]
+ },
+ "Pivotree": {
+  "host": "jobs.dayforcehcm.com",
+  "website": "http://www.pivotree.com/",
+  "roles": [
+   "Senior Software Engineer",
+   "Software Engineer"
+  ]
+ },
+ "Spotter Labs": {
+  "host": "careers.spotter.ai",
+  "website": "https://spotter.ai",
+  "roles": [
+   "FullStack Engineer – React, Django – AI Systems"
+  ]
+ },
+ "Finalsite": {
+  "host": "careers.jobscore.com",
+  "website": "http://finalsite.com",
+  "roles": [
+   "Senior Software Engineer"
+  ]
+ },
+ "Genesys": {
+  "host": "genesys.wd1.myworkdayjobs.com",
+  "website": "https://www.genesys.com",
+  "roles": [
+   "Principal Software Engineer",
+   "Staff Automation Engineer – Platform Engineering",
+   "Senior Engineer, Platform Engineering – Genesys Cloud, CI/CD, Python, Node.js",
+   "Senior Engineer, Platform Engineering, Genesys Cloud, CI/CD, Python or Node.js",
+   "Senior Software Engineer, Node.js, JavaScript/TypeScript, AWS"
+  ]
+ },
+ "Kantata": {
+  "host": "jobs.jobvite.com",
+  "website": "https://www.kantata.com",
+  "roles": [
+   "Staff Engineer, AI Transformation"
+  ]
+ },
+ "Social Discovery Group": {
+  "host": "social-discovery-ventures.breezy.hr",
+  "website": "https://socialdiscoverygroup.com",
+  "roles": [
+   "Product Engineer, AI-Native"
+  ]
+ },
+ "ClanX": {
+  "host": "clanx.recruitee.com",
+  "website": "https://clanx.ai/for-talent",
+  "roles": [
+   "AI Engineer"
+  ]
+ },
+ "Maropost": {
+  "host": "maropost.bamboohr.com",
+  "website": "https://www.maropost.com",
+  "roles": [
+   "Senior Software Engineer – Machine Learning"
+  ]
+ },
+ "Aftershoot": {
+  "host": "aftershoot.recruitee.com",
+  "website": "https://www.aftershoot.com/",
+  "roles": [
+   "Senior Machine Learning Engineer"
+  ]
+ },
+ "Dynatron Software, Inc.": {
+  "host": "dynatronsoftware.applytojob.com",
+  "website": "https://www.dynatronsoftware.com",
+  "roles": [
+   "Senior Machine Learning Engineer – MLOps"
+  ]
+ },
+ "Pythian": {
+  "host": "ats.rippling.com",
+  "website": "https://www.pythian.com/",
+  "roles": [
+   "AI/ML Engineer"
+  ]
+ },
+ "Tarantula Global": {
+  "host": "luminegrp.wd3.myworkdayjobs.com",
+  "website": "https://www.tarantula.net",
+  "roles": [
+   "Database Developer"
+  ]
+ },
+ "GIGABIT Technologies Private Limited": {
+  "host": "jobs.jobvite.com",
+  "website": "https://www.gigabittech.in",
+  "roles": [
+   "Senior Developer, Ruby on Rails"
+  ]
+ },
+ "memodio": {
+  "host": "join.com",
+  "website": "https://memodio-app.com/",
+  "roles": [
+   "Flutter, Node.js Fullstack Engineer"
+  ]
+ },
+ "Ness Digital Engineering": {
+  "host": "jobs.jobvite.com",
+  "website": "https://ness.com",
+  "roles": [
+   "Lead Python Developer"
+  ]
+ },
+ "Miratech": {
+  "host": "jobs.smartrecruiters.com",
+  "website": "https://miratechgroup.com",
+  "roles": [
+   "Senior Java Developer",
+   "Senior DevOps/Platform Engineer",
+   "Full Stack Developer – Outbound, Selfservice",
+   "Senior Full Stack Developer, React, Java",
+   "Senior Full Stack Developer",
+   "Senior Genesys Routing Developer, Amazon Connect",
+   "Senior Amazon Connect Developer, Python and Bedrock",
+   "Senior Genesys Routing Developer – Amazon Connect",
+   "Full Stack Developer – Desktop Engineering",
+   "Full Stack Engineer, Go and React",
+   "Middleware Java Engineer, NICE CXone",
+   "Middleware Java Engineer",
+   "Full Stack Developer, React, Python & AWS",
+   "Full-Stack Engineer, React and Python",
+   "Lead Amazon Connect Routing Developer",
+   "NICE CXone Developer"
+  ]
+ },
+ "Holistic AI": {
+  "host": "holisticai.bamboohr.com",
+  "website": "https://www.holisticai.com",
+  "roles": [
+   "Forward Deployed Engineer"
+  ]
+ },
+ "Endava": {
+  "host": "jobs.smartrecruiters.com",
+  "website": "https://www.endava.com",
+  "roles": [
+   "Forward Deployed Engineer"
+  ]
+ },
+ "Evnek": {
+  "host": "evnek.zohorecruit.in",
+  "website": "https://www.evnek.com",
+  "roles": [
+   "Forward Deployed Engineer – LLM/Gen AI",
+   "Forward Deployed Engineer"
+  ]
+ },
+ "Cellebrite": {
+  "host": "www.comeet.com",
+  "website": "https://www.cellebrite.com",
+  "roles": [
+   "Solutions Engineer"
+  ]
+ },
+ "Mirantis": {
+  "host": "jobs.smartrecruiters.com",
+  "website": "https://www.mirantis.com",
+  "roles": [
+   "Senior Solutions Architect – AI Infrastructure Networking",
+   "Senior Software Engineer"
+  ]
+ },
+ "Hyland": {
+  "host": "careers-hyland.icims.com",
+  "website": "https://community.hyland.com",
+  "roles": [
+   "Sales Solution Engineer – Partner Engineer",
+   "Solution Engineer"
+  ]
+ },
+ "Tazapay": {
+  "host": "tazapay.zohorecruit.in",
+  "website": "https://www.tazapay.com",
+  "roles": [
+   "Sales Solution Engineer"
+  ]
+ },
+ "Neat": {
+  "host": "careers.neat.no",
+  "website": "https://careers.neat.no/cookie-policy",
+  "roles": [
+   "Solutions Engineer – Government"
+  ]
+ },
+ "A&O IT Group": {
+  "host": "careers.aoitgroup.com",
+  "website": "https://careers.aoitgroup.com",
+  "roles": [
+   "Solutions Architect",
+   "Commercial Solutions Architect"
+  ]
+ },
+ "Cabot Corporation": {
+  "host": "cabotcorp.wd12.myworkdayjobs.com",
+  "website": "http://www.cabotcorp.com/",
+  "roles": [
+   "Solutions Architect"
+  ]
+ },
+ "Astreya": {
+  "host": "astreya.wd5.myworkdayjobs.com",
+  "website": "https://www.astreya.com",
+  "roles": [
+   "Solutions Architect – III",
+   "Software Engineer II",
+   "Data Engineer III",
+   "Software Engineer III"
+  ]
+ },
+ "Granicus": {
+  "host": "globalcareers-granicus.icims.com",
+  "website": "https://www.granicus.com",
+  "roles": [
+   "AI Solutions Engineer",
+   "AI Platform Engineer"
+  ]
+ },
+ "Attain": {
+  "host": "jobs.smartrecruiters.com",
+  "website": "https://attainsolutions.com",
+  "roles": [
+   "Product Engineer – Contract"
+  ]
+ },
+ "NVIDIA": {
+  "host": "nvidia.wd5.myworkdayjobs.com",
+  "website": "https://www.nvidia.com",
+  "roles": [
+   "Mechanical Product Engineer",
+   "Senior Platform Engineer, Network Infrastructure"
+  ]
+ },
+ "Scopic": {
+  "host": "scopicsoftware.zohorecruit.com",
+  "website": "https://scopicsoftware.com",
+  "roles": [
+   "Product Engineer"
+  ]
+ },
+ "Cloudera": {
+  "host": "cloudera.wd5.myworkdayjobs.com",
+  "website": "https://www.cloudera.com",
+  "roles": [
+   "Senior Staff Platform Operations Engineer"
+  ]
+ },
+ "Hupo": {
+  "host": "careers.hupo.co",
+  "website": "https://careers.hupo.co/",
+  "roles": [
+   "Staff Platform Engineer"
+  ]
+ },
+ "Empower": {
+  "host": "empower.wd12.myworkdayjobs.com",
+  "website": "https://www.empower.com",
+  "roles": [
+   "Senior Engineer – Platform",
+   "Data Architect",
+   "Solution Architect – Gen AI",
+   "AI/ML Engineer",
+   "Senior Platform Engineer",
+   "Senior Software Engineer",
+   "Solution Architect"
+  ]
+ },
+ "Ford Motor Company": {
+  "host": "efds.fa.em5.oraclecloud.com",
+  "website": "https://corporate.ford.com/careers",
+  "roles": [
+   "Platform Automation Engineer",
+   "AI/ML Software Engineer",
+   "Platform Engineer"
+  ]
+ },
+ "Manning Global AG": {
+  "host": "manningglobal.zohorecruit.eu",
+  "website": "https://manningglobal.com",
+  "roles": [
+   "Business AI Platform Support Engineer"
+  ]
+ },
+ "Gainwell Technologies": {
+  "host": "jobs.gainwelltechnologies.com",
+  "website": "https://www.gainwelltechnologies.com",
+  "roles": [
+   "Data Science AI Engineer",
+   "Data Science AI Engineer – Professional 1",
+   "Data Science AI Engineer, Advisor"
+  ]
+ },
+ "Capgemini": {
+  "host": "careers.capgemini.com",
+  "website": "https://www.capgemini.com",
+  "roles": [
+   "AI/Data Scientist II",
+   "Full Stack Developer – Java, Angular",
+   "Full Stack Developer, Java, Angular",
+   "Gen AI Developer"
+  ]
+ },
+ "Firmable": {
+  "host": "firmable.au.teamtailor.com",
+  "website": "https://firmable.com/",
+  "roles": [
+   "Software Engineering Lead – Data Services",
+   "Lead Data Engineer",
+   "Lead Data Engineer – Sourcing",
+   "Fullstack Engineer"
+  ]
+ },
+ "Agilent Technologies": {
+  "host": "agilent.wd5.myworkdayjobs.com",
+  "website": "https://www.agilent.com",
+  "roles": [
+   "Supply Planning Data Scientist",
+   "Finance Reporting, Analytics & AI Lead"
+  ]
+ },
+ "Rocket Learning": {
+  "host": "rocketlearning.zohorecruit.in",
+  "website": "http://www.rocketlearning.org/",
+  "roles": [
+   "Data Scientist"
+  ]
+ },
+ "Gururo": {
+  "host": "jobs.recooty.com",
+  "website": "https://gururo.com",
+  "roles": [
+   "Data Scientist"
+  ]
+ },
+ "AVAHI": {
+  "host": "avahi.bamboohr.com",
+  "website": "https://avahi.co",
+  "roles": [
+   "Data Scientist",
+   "AI Architect"
+  ]
+ },
+ "Westernacher Consulting": {
+  "host": "jobs.eu.lever.co",
+  "website": "https://www.westernacher.com",
+  "roles": [
+   "AI Data Scientist"
+  ]
+ },
+ "Full Potential Solutions": {
+  "host": "careers.fpsinc.com",
+  "website": "https://careers.fpsinc.com/",
+  "roles": [
+   "Conversational AI Engineering Manager",
+   "SDE III – Conversational AI Developer"
+  ]
+ },
+ "SAI Group": {
+  "host": "saigroups.bamboohr.com",
+  "website": "http://www.saigrp.com/",
+  "roles": [
+   "AI Engineer – LLM, VLM"
+  ]
+ },
+ "Toku": {
+  "host": "toku.recruitee.com",
+  "website": "https://toku.co",
+  "roles": [
+   "Applied AI Engineer – LLM, NLP"
+  ]
+ },
+ "Exavalu": {
+  "host": "exavalu.zohorecruit.in",
+  "website": "https://www.exavalu.com",
+  "roles": [
+   "Lead AI Engineer",
+   "AI Technical Architect",
+   "Enterprise Solution Architect",
+   "Databricks Platform Engineer – Terraform, AWS, GitLab CI/CD",
+   "Guidewire Technical Architect",
+   "AI/ML Engineer",
+   "Insurity Developer"
+  ]
+ },
+ "MarcoPolo Learning": {
+  "host": "marcopololearning.bamboohr.com",
+  "website": "https://www.marcopololearning.com",
+  "roles": [
+   "Full-Stack AI Engineer"
+  ]
+ },
+ "Cotiviti": {
+  "host": "globalcareers-cotiviti.icims.com",
+  "website": "https://www.cotiviti.com",
+  "roles": [
+   "AI Architect"
+  ]
+ },
+ "CrowdStrike": {
+  "host": "crowdstrike.wd5.myworkdayjobs.com",
+  "website": "https://www.crowdstrike.com",
+  "roles": [
+   "Lead AI Engineer",
+   "Data Engineer III"
+  ]
+ },
+ "August Infotech": {
+  "host": "augustinfotech.zohorecruit.com",
+  "website": "https://augustinfotech.com",
+  "roles": [
+   "Generative AI Developer"
+  ]
+ },
+ "Vulcury": {
+  "host": "vulcury.zohorecruit.com",
+  "website": "https://www.vulcury.com/",
+  "roles": [
+   "Senior Founding Engineer"
+  ]
+ },
+ "ResearchHub": {
+  "host": "researchhub.breezy.hr",
+  "website": "https://www.researchhub.com",
+  "roles": [
+   "Founding Engineer"
+  ]
+ },
+ "IPmedia": {
+  "host": "jobs.quickin.io",
+  "website": "https://ipmedia.com.br",
+  "roles": [
+   "Full-Stack Developer"
+  ]
+ },
+ "ScholarshipOwl": {
+  "host": "scholarshipowl.recruitee.com",
+  "website": "https://scholarshipowl.com",
+  "roles": [
+   "Senior Full Stack Developer – B2B platform, Laravel, Nuxt/Vue"
+  ]
+ },
+ "Productsup": {
+  "host": "productsup.careers.hibob.com",
+  "website": "https://www.productsup.com/",
+  "roles": [
+   "Full-Stack Developer, CMS"
+  ]
+ },
+ "Bridge Global": {
+  "host": "jobs.smartrecruiters.com",
+  "website": "https://www.global-inovasi.id",
+  "roles": [
+   "Python Developer – Full Stack"
+  ]
+ },
+ "NewPage Solutions": {
+  "host": "jobs.smartrecruiters.com",
+  "website": "https://www.newpage.io",
+  "roles": [
+   "Senior Python Developer"
+  ]
+ },
+ "O Genie": {
+  "host": "genietalk.freshteam.com",
+  "website": "https://ogenietravels.com",
+  "roles": [
+   "Python Developer"
+  ]
+ },
+ "Greenlight Planet": {
+  "host": "sunking.pinpointhq.com",
+  "website": "https://www.greenlightplanet.com/wp-content/themes/greenlight/MyFontsWebfontsKit.css",
+  "roles": [
+   "SAP Data Engineer",
+   "SDE III – Backend",
+   "Lead Software Engineer – Backend"
+  ]
+ },
+ "SRM Technologies": {
+  "host": "srmtech.zohorecruit.com",
+  "website": "https://www.srmtech.com",
+  "roles": [
+   "Senior Data Engineer"
+  ]
+ },
+ "ProfitPath": {
+  "host": "join.com",
+  "website": "https://profitpath.com/",
+  "roles": [
+   "Senior Product Engineer"
+  ]
+ },
+ "Cisco": {
+  "host": "cisco.wd5.myworkdayjobs.com",
+  "website": "http://www.cisco.com/",
+  "roles": [
+   "Software Engineer"
+  ]
+ },
+ "GP Strategies Corporation": {
+  "host": "eetz.fa.us6.oraclecloud.com",
+  "website": "https://www.gpstrategies.com",
+  "roles": [
+   "Software Integrations Developer"
+  ]
+ },
+ "Shuru": {
+  "host": "shurutech.zohorecruit.in",
+  "website": "https://www.shurutech.com",
+  "roles": [
+   "Senior Backend Engineer",
+   "AI Engineer",
+   "Backend Engineer, Cloud Platform",
+   "Lead Full Stack Engineer",
+   "Senior Python Engineer – Agentic AI"
+  ]
+ },
+ "Infios": {
+  "host": "infios.wd502.myworkdayjobs.com",
+  "website": "https://www.koerber-supplychain-software.com",
+  "roles": [
+   "Senior Software Engineer"
+  ]
+ },
+ "WEX": {
+  "host": "wexinc.wd5.myworkdayjobs.com",
+  "website": "https://www.wexinc.com",
+  "roles": [
+   "Software Development Engineer, Level 1"
+  ]
+ },
+ "First Advantage": {
+  "host": "firstadvantage.wd5.myworkdayjobs.com",
+  "website": "http://www.fadv.com/",
+  "roles": [
+   "Associate Software Engineer"
+  ]
+ },
+ "People10 Technologies Inc.": {
+  "host": "people10.zohorecruit.com",
+  "website": "https://www.people10.com/",
+  "roles": [
+   "Senior Front End Engineer"
+  ]
+ },
+ "Jitterbit": {
+  "host": "jobs.smartrecruiters.com",
+  "website": "https://www.jitterbit.com",
+  "roles": [
+   "Senior Software Engineer, C++ – Backend",
+   "Senior Software Engineer, C++ - Backend"
+  ]
+ },
+ "Retorna": {
+  "host": "join.com",
+  "website": "https://retorna.app/",
+  "roles": [
+   "Full Stack Engineer – Mobile, React Native, NestJS"
+  ]
+ },
+ "First American (India)": {
+  "host": "firstam.wd1.myworkdayjobs.com",
+  "website": "http://www.firstam.co.in/",
+  "roles": [
+   "Software Engineer",
+   "Software Engineer II",
+   "Senior Platform Engineer"
+  ]
+ },
+ "Allegro MicroSystems": {
+  "host": "allegromicro.wd5.myworkdayjobs.com",
+  "website": "https://www.allegromicro.com",
+  "roles": [
+   "Kinaxis Solution Architect, Supply Chain Planning"
+  ]
+ },
+ "Lecturio Weiterbildung & Trainings": {
+  "host": "join.com",
+  "website": "https://www.lecturio.com/",
+  "roles": [
+   "Data Scientist"
+  ]
+ },
+ "Nerdy": {
+  "host": "recruiting.paylocity.com",
+  "website": "https://students.nerdy.com/",
+  "roles": [
+   "Staff Data Scientist"
+  ]
+ },
+ "Akamai Technologies": {
+  "host": "fa-extu-saasfaprod1.fa.ocs.oraclecloud.com",
+  "website": "https://nonamesecurity.com",
+  "roles": [
+   "Software Engineer",
+   "Python Developer",
+   "Senior Software Engineer",
+   "Principal Software Engineer",
+   "Senior Software Engineer, C++ and Linux",
+   "Senior Software Engineer – QEMU, Python/Go"
+  ]
+ },
+ "Teladoc Health": {
+  "host": "teladoc.wd503.myworkdayjobs.com",
+  "website": "http://www.teladochealth.com/",
+  "roles": [
+   "Senior Software Engineer",
+   "Software Engineer III",
+   "Senior OIC Engineer, APEX"
+  ]
+ },
+ "insightsoftware": {
+  "host": "magnitudesoftware.wd1.myworkdayjobs.com",
+  "website": "https://insightsoftware.com/",
+  "roles": [
+   "Lead Software Engineer – SQL, .Net, C#, AI"
+  ]
+ },
+ "SmartDev": {
+  "host": "jobs.smartrecruiters.com",
+  "website": "https://smartdev.vn",
+  "roles": [
+   "Senior Creatio Developer"
+  ]
+ },
+ "QAD": {
+  "host": "jobs.smartrecruiters.com",
+  "website": "https://www.qad.com",
+  "roles": [
+   "Lead AI Engagement Specialist",
+   "Chief Technical Architect, Engineering"
+  ]
+ },
+ "Pragma Technologies": {
+  "host": "join.com",
+  "website": "https://pragma-tech.de",
+  "roles": [
+   "Senior ServiceNow Solution Architect – ITOM, CSDM"
+  ]
+ },
+ "Clinical Outcomes Solutions": {
+  "host": "iblyjb.fa.ocs.oraclecloud.com",
+  "website": "https://www.clinoutsolutions.com",
+  "roles": [
+   "Principal Data Scientist"
+  ]
+ },
+ "Elfonze Technologies": {
+  "host": "elfonze.zohorecruit.in",
+  "website": "https://www.elfonze.com",
+  "roles": [
+   "Senior SSIS Developer",
+   "AI/ML and Data Scientist/Engineer"
+  ]
+ },
+ "Sutherland": {
+  "host": "jobs.smartrecruiters.com",
+  "website": "https://www.sutherlandglobal.com",
+  "roles": [
+   "Full Stack Developer"
+  ]
+ },
+ "ABB": {
+  "host": "abb.wd3.myworkdayjobs.com",
+  "website": "https://careers.abb/",
+  "roles": [
+   "Ansible Developer Engineer – Afternoon Shift"
+  ]
+ },
+ "Lumiform": {
+  "host": "join.com",
+  "website": "https://lumiformapp.com",
+  "roles": [
+   "Android Engineer, Full-Time"
+  ]
+ },
+ "PORCH 💚": {
+  "host": "porch.wd1.myworkdayjobs.com",
+  "website": "https://porchgroup.com",
+  "roles": [
+   "Security Architect – Technical Team Lead",
+   "Senior Data Scientist"
+  ]
+ },
+ "SA Technologies Inc.": {
+  "host": "satincorp.zohorecruit.in",
+  "website": "https://www.satincorp.com",
+  "roles": [
+   "Senior Software Engineer",
+   "Senior Full Stack Developer – Python, Open edX"
+  ]
+ },
+ "Informa": {
+  "host": "jobs.smartrecruiters.com",
+  "website": "https://www.informa.com",
+  "roles": [
+   "Full Stack Engineer"
+  ]
+ },
+ "KeepITup │ Find your professional Crush!": {
+  "host": "www.career.keepitup.io",
+  "website": "https://www.career.keepitup.io/cookie-policy",
+  "roles": [
+   "Senior React Native Developer"
+  ]
+ },
+ "Sherweb": {
+  "host": "recruiting.ultipro.ca",
+  "website": "https://www.sherweb.com/",
+  "roles": [
+   "Senior Software Developer",
+   "Fullstack Developer II, Software, C#/React"
+  ]
+ },
+ "SimScale": {
+  "host": "join.com",
+  "website": "https://www.simscale.com",
+  "roles": [
+   "Senior Backend Developer"
+  ]
+ },
+ "Zensar Technologies": {
+  "host": "fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com",
+  "website": "https://www.zensar.com",
+  "roles": [
+   "C# .NET Full-Stack Developer",
+   "Senior AI Engineer – AI Central",
+   "AI Architect",
+   "Data Engineer – Microsoft SQL Server",
+   "Drupal Developer",
+   "MERN/MEAN Developer",
+   "Guidewire PolicyCenter Rating Developer",
+   "Technical Architect, COTS Products",
+   "Full Stack Engineer, AWS/Azure/GCP",
+   "Java Full-Stack Developer",
+   "Java Developer"
+  ]
+ },
+ "Parexel": {
+  "host": "parexel.wd1.myworkdayjobs.com",
+  "website": "https://www.parexel.com",
+  "roles": [
+   "Senior SharePoint Developer",
+   "Senior Data Scientist"
+  ]
+ },
+ "Centific": {
+  "host": "centific.wd1.myworkdayjobs.com",
+  "website": "https://www.centific.com",
+  "roles": [
+   "Specialist Software Engineer"
+  ]
+ },
+ "Arch Insurance Group Inc.": {
+  "host": "fa-emad-saasfaprod1.fa.ocs.oraclecloud.com",
+  "website": "https://www.archinsurance.com",
+  "roles": [
+   "Lead Engineer"
+  ]
+ },
+ "Indeed": {
+  "host": "careers-indeed.icims.com",
+  "website": "https://uk.indeed.com/cmp/Busaba-Eathai/jobs",
+  "roles": [
+   "Software Engineer II"
+  ]
+ },
+ "Microsoft": {
+  "host": "apply.careers.microsoft.com",
+  "website": "https://microsoft.com",
+  "roles": [
+   "Senior Software Engineer",
+   "AI Token Operations Solution Architect",
+   "Cloud Solution Architect"
+  ]
+ },
+ "NTT": {
+  "host": "nttlimited.wd3.myworkdayjobs.com",
+  "website": "https://global.ntt",
+  "roles": [
+   "ServiceNow AI Developer"
+  ]
+ },
+ "Multiplier": {
+  "host": "careers.kula.ai",
+  "website": "https://www.usemultiplier.com",
+  "roles": [
+   "Senior Software Engineer – AI Platform",
+   "Lead Software Engineer, Full Stack"
+  ]
+ },
+ "Advantest": {
+  "host": "myjobs.adp.com",
+  "website": "http://www.advantest.com/",
+  "roles": [
+   "Software Engineer – AI Enablement & GitHub Copilot for Eclipse",
+   "Software Engineer – AI-Driven VS Code & Language Server Platform",
+   "Senior R&D Engineer – AI Integration",
+   "Senior Java Developer, Core Java, Eclipse",
+   "Senior Java Developer – Core Java, Eclipse",
+   "Python Developer",
+   "Senior Python Developer"
+  ]
+ },
+ "isolved": {
+  "host": "isolved.isolvedhire.com",
+  "website": "https://www.isolvedhcm.com",
+  "roles": [
+   "Principal AI Engineer"
+  ]
+ },
+ "Datacolor AI": {
+  "host": "datacolor.zohorecruit.com",
+  "website": "https://datacolor.ai/",
+  "roles": [
+   "AI Developer",
+   "Forward Deployed Engineer"
+  ]
+ },
+ "Circana": {
+  "host": "circana.eightfold.ai",
+  "website": "http://www.circana.com/",
+  "roles": [
+   "Lead Software Engineer – AI Automation"
+  ]
+ },
+ "Wadhwani AI Global": {
+  "host": "careers.kula.ai",
+  "website": "https://wadhwaniaiglobal.com/",
+  "roles": [
+   "Associate ML Engineer",
+   "Associate Full Stack Engineer"
+  ]
+ },
+ "Treasure Data": {
+  "host": "jobs.treasure.ai",
+  "website": "https://www.treasuredata.com",
+  "roles": [
+   "Senior Machine Learning Engineer"
+  ]
+ },
+ "Avalara": {
+  "host": "confidential-avalara.icims.com",
+  "website": "https://www.avalara.com/",
+  "roles": [
+   "Machine Learning Engineer III"
+  ]
+ },
+ "Aerobotics7": {
+  "host": "jobs.dover.com",
+  "website": "https://aerobotics7.com/",
+  "roles": [
+   "Senior Machine Learning Engineer"
+  ]
+ },
+ "Synthlane": {
+  "host": "synthlane.zohorecruit.in",
+  "website": "https://synthlane.com/",
+  "roles": [
+   "Google Cloud AI/ML Engineer",
+   "Senior Agentic AI Engineer",
+   "Agentic AI Lead, Architect",
+   "AI Engineer"
+  ]
+ },
+ "Peakflo (YC W22)": {
+  "host": "jobs.dover.com",
+  "website": "https://peakflo.co/",
+  "roles": [
+   "Forward Deployed Engineer – India"
+  ]
+ },
+ "Synthio Labs": {
+  "host": "jobs.gem.com",
+  "website": "https://synthiolabs.com/",
+  "roles": [
+   "Forward Deployed Engineer – Pharma Commercial",
+   "Platform Engineer",
+   "Solutions Engineer, AI"
+  ]
+ },
+ "Coralogix": {
+  "host": "www.comeet.com",
+  "website": "https://coralogix.com",
+  "roles": [
+   "Solutions Engineer"
+  ]
+ },
+ "Qatium": {
+  "host": "qatium.factorial.es",
+  "website": "https://qatium.com",
+  "roles": [
+   "Water Solutions Engineer"
+  ]
+ },
+ "Penguin Solutions": {
+  "host": "careers.penguinsolutions.com",
+  "website": "https://www.penguinsolutions.com/",
+  "roles": [
+   "Senior Solutions Architect"
+  ]
+ },
+ "ElectronJS": {
+  "host": "globalcareers-githubinc.icims.com",
+  "website": "https://www.electronjs.org/",
+  "roles": [
+   "Senior Solutions Engineer"
+  ]
+ },
+ "Fusion Consulting": {
+  "host": "jobs.smartrecruiters.com",
+  "website": "http://www.fusion-cons.com/",
+  "roles": [
+   "Datasphere Solution Architect",
+   "SAC Planning Solution Architect – Senior Developer",
+   "BTP / UI Developer",
+   "Datasphere Developer / Technical Lead",
+   "AI / Full-Stack Developer"
+  ]
+ },
+ "Jeevan Technologies (a Nobl Q company)": {
+  "host": "noblq.zohorecruit.in",
+  "website": "https://noblq.com/",
+  "roles": [
+   "ServiceNow Solution Architect",
+   "GRC Developer"
+  ]
+ },
+ "SailPoint": {
+  "host": "sailpoint.wd1.myworkdayjobs.com",
+  "website": "https://docs.sailpoint.com",
+  "roles": [
+   "Senior Solution Engineer",
+   "Salesforce and AI Developer"
+  ]
+ },
+ "Elm AI": {
+  "host": "jobs.dover.com",
+  "website": "https://www.elm-ai.com/",
+  "roles": [
+   "Senior Product Engineer"
+  ]
+ },
+ "Alternative Path": {
+  "host": "alternative-path.zohorecruit.in",
+  "website": "https://www.alternative-path.com/",
+  "roles": [
+   "Full Stack Engineer",
+   "Senior Agentic AI Engineer"
+  ]
+ },
+ "Airboxr": {
+  "host": "airboxr.freshteam.com",
+  "website": "https://airboxr.com",
+  "roles": [
+   "Full-stack Engineer"
+  ]
+ },
+ "Souk": {
+  "host": "join.com",
+  "website": "https://joinsouk.com/",
+  "roles": [
+   "Full Stack Engineer"
+  ]
+ },
+ "thinkbridge": {
+  "host": "thinkbridge.zohorecruit.in",
+  "website": "https://www.thinkbridge.com",
+  "roles": [
+   "Full-Stack Engineer"
+  ]
+ },
+ "Mondelēz International": {
+  "host": "mdlz.wd3.myworkdayjobs.com",
+  "website": "https://careers.mondelezinternational.com",
+  "roles": [
+   "Platform Engineer – MDS SAP Security",
+   "Data Scientist",
+   "Platform Engineer, MDS SAP Security",
+   "Senior Data Scientist"
+  ]
+ },
+ "intive": {
+  "host": "intive.wd3.myworkdayjobs.com",
+  "website": "https://intive.com",
+  "roles": [
+   "Associate Application Migration, Platform Support Engineer"
+  ]
+ },
+ "CloudRaft": {
+  "host": "jobs.gem.com",
+  "website": "https://www.cloudraft.io/",
+  "roles": [
+   "Platform Engineer"
+  ]
+ },
+ "Koantek": {
+  "host": "koantek.zohorecruit.com",
+  "website": "https://www.koantek.com",
+  "roles": [
+   "Senior Data Scientist",
+   "Solution Architect"
+  ]
+ },
+ "n Human Resources & Management Systems [ nHRMS ]": {
+  "host": "nhrms.zohorecruit.in",
+  "website": "https://www.nhrms.com",
+  "roles": [
+   "Senior Data Scientist – Applied ML, GenAI"
+  ]
+ },
+ "CFRA Research": {
+  "host": "cfra.pinpointhq.com",
+  "website": "https://www.cfraresearch.com",
+  "roles": [
+   "Data Scientist, Equity Research"
+  ]
+ },
+ "CAI": {
+  "host": "cai.wd5.myworkdayjobs.com",
+  "website": "https://careers.cai.io",
+  "roles": [
+   "Data Scientist – Agentic AI Developer",
+   "AI Architect",
+   "Senior Data Engineer",
+   "Technical Platform Architect, Databricks",
+   "Machine Learning Engineer",
+   "Data Engineer"
+  ]
+ },
+ "Thomson Reuters": {
+  "host": "thomsonreuters.wd5.myworkdayjobs.com",
+  "website": "https://www.thomsonreuters.com/en.html",
+  "roles": [
+   "Lead Applied Scientist"
+  ]
+ },
+ "Wise AI": {
+  "host": "jobs.dover.com",
+  "website": "https://wiseai.care/",
+  "roles": [
+   "Founding Engineer, Fullstack, Zoom App"
+  ]
+ },
+ "World Wide Technology": {
+  "host": "myjobs.adp.com",
+  "website": "http://www.wwt.com/",
+  "roles": [
+   "Full Stack Developer",
+   "HPC Engineer, Storage",
+   "Frontier Developer"
+  ]
+ },
+ "FourEnergy GmbH": {
+  "host": "join.com",
+  "website": "https://fourenergy.de",
+  "roles": [
+   "Fullstack Consultant"
+  ]
+ },
+ "ZIVENTRA": {
+  "host": "jobs.dover.com",
+  "website": "https://ziventra.com/",
+  "roles": [
+   "Full Stack Developer"
+  ]
+ },
+ "CINC Systems": {
+  "host": "recruitingbypaycor.com",
+  "website": "https://cincsystems.com",
+  "roles": [
+   "Staff Full-Stack Software Engineer",
+   "Staff Data Engineer",
+   "Staff Applied AI Engineer"
+  ]
+ },
+ "Arting Digital": {
+  "host": "artingdigital.zohorecruit.in",
+  "website": "https://artingdigital.com",
+  "roles": [
+   "Python Developer",
+   "Oracle Fusion HCM Fast Formula Developer"
+  ]
+ },
+ "USEReady": {
+  "host": "careers.kula.ai",
+  "website": "https://www.useready.com/",
+  "roles": [
+   "Senior Azure Data Engineer",
+   "Senior Technical Lead – Azure Data Engineer",
+   "Senior Data Engineer, Azure"
+  ]
+ },
+ "Harris Computer": {
+  "host": "harriscomputer.wd3.myworkdayjobs.com",
+  "website": "https://www.harriscomputer.com",
+  "roles": [
+   "Senior Data Engineer",
+   "Senior Software Engineer"
+  ]
+ },
+ "Delphic Global": {
+  "host": "jobs.dover.com",
+  "website": "https://delphic.in/",
+  "roles": [
+   "Data Engineer"
+  ]
+ },
+ "TaskUs": {
+  "host": "taskus.wd1.myworkdayjobs.com",
+  "website": "https://www.taskus.com",
+  "roles": [
+   "Senior Data Engineer"
+  ]
+ },
+ "ICON plc": {
+  "host": "icon.wd3.myworkdayjobs.com",
+  "website": "https://www.iconplc.com",
+  "roles": [
+   "Clinical Data Engineer"
+  ]
+ },
+ "CashFlo": {
+  "host": "cashflo-talent.freshteam.com",
+  "website": "https://www.cashflo.io",
+  "roles": [
+   "Software Development Engineer III"
+  ]
+ },
+ "Milliman": {
+  "host": "recruiting2.ultipro.com",
+  "website": "http://careers.milliman.com/",
+  "roles": [
+   "AI Engineer III",
+   "Data Engineer III"
+  ]
+ },
+ "Ant-Tech": {
+  "host": "join.com",
+  "website": "https://ant-tech.eu",
+  "roles": [
+   "Head of Trading Desk Platform, C++"
+  ]
+ },
+ "Deep Sync": {
+  "host": "recruiting.paylocity.com",
+  "website": "https://deepsync.com",
+  "roles": [
+   "Full Stack Product Builder"
+  ]
+ },
+ "YASH Technologies": {
+  "host": "careers.yash.com",
+  "website": "https://www.yash.com",
+  "roles": [
+   "Full Stack Developer, Python & React",
+   "Senior Software Engineer – Microsoft Power Platform"
+  ]
+ },
+ "Chatwoot": {
+  "host": "jobs.dover.com",
+  "website": "https://chatwoot.com/",
+  "roles": [
+   "Product Engineer, AI"
+  ]
+ },
+ "Sphera": {
+  "host": "sphera.wd1.myworkdayjobs.com",
+  "website": "https://www.riskmethods.net",
+  "roles": [
+   "Senior AI Solution Architect"
+  ]
+ },
+ "Medallia": {
+  "host": "globalcareers-medallia.icims.com",
+  "website": "https://medallia.com/",
+  "roles": [
+   "Senior Software Engineering"
+  ]
+ },
+ "Matrix Global": {
+  "host": "www.comeet.com",
+  "website": "https://www.matrix.global",
+  "roles": [
+   "Java Backend Developer",
+   "Data Engineer"
+  ]
+ },
+ "Mashreq": {
+  "host": "hcld.fa.em2.oraclecloud.com",
+  "website": "https://www.mashreq.com/rise",
+  "roles": [
+   "Assistant Vice President – Technology, Data Engineer",
+   "Senior Backend Engineer – CASA Team"
+  ]
+ },
+ "TE Connectivity": {
+  "host": "careers.te.com",
+  "website": "https://careers.te.com",
+  "roles": [
+   "Enterprise Solution Architect"
+  ]
+ },
+ "Ascendion": {
+  "host": "ascendion.eightfold.ai",
+  "website": "https://ascendion.com",
+  "roles": [
+   "Oracle EBS Developer"
+  ]
+ },
+ "Avid": {
+  "host": "avid.wd5.myworkdayjobs.com",
+  "website": "https://www.avid.com",
+  "roles": [
+   "Senior Salesforce Platform Engineer, B2B",
+   "Senior NetSuite Developer, Techno-Functional"
+  ]
+ },
+ "Sardina Systems": {
+  "host": "join.com",
+  "website": "https://www.sardinasystems.com",
+  "roles": [
+   "Linux Kernel Live Patching Engineer"
+  ]
+ },
+ "Tangible": {
+  "host": "join.com",
+  "website": "https://tangible-markets.com",
+  "roles": [
+   "Support Engineer – AI-Driven"
+  ]
+ },
+ "Together Light Incorporated": {
+  "host": "careers.togetherlight.com",
+  "website": "https://togetherlight.com/",
+  "roles": [
+   "TLI Mobile Engineer, AI-First / React Native"
+  ]
+ },
+ "All European Careers": {
+  "host": "be-consultancy-group.zohorecruit.com",
+  "website": "https://all-european-careers.com/",
+  "roles": [
+   "Senior Backend Developer – Go, PostgreSQL"
+  ]
+ },
+ "John Snow Labs": {
+  "host": "jobs.smartrecruiters.com",
+  "website": "https://www.johnsnowlabs.com",
+  "roles": [
+   "Healthcare Data Scientist"
+  ]
+ },
+ "Viridien": {
+  "host": "cgg.wd103.myworkdayjobs.com",
+  "website": "https://www.viridiengroup.com",
+  "roles": [
+   "Data Scientist"
+  ]
+ },
+ "OHana Entreprise": {
+  "host": "join.com",
+  "website": "https://ohanaentreprise.com/",
+  "roles": [
+   "Full-Stack Developer, Node.js / React / Flutter"
+  ]
+ },
+ "Talpro India Private Limited": {
+  "host": "talproindia.zohorecruit.in",
+  "website": "https://www.talproindia.com",
+  "roles": [
+   "Python Developer"
+  ]
+ },
+ "Eton Technologies": {
+  "host": "etontechnologies.zohorecruit.in",
+  "website": "https://www.etontechnologies.com",
+  "roles": [
+   "AI Engineering Roles"
+  ]
+ },
+ "Wadhwani AI": {
+  "host": "wadhwaniai.zohorecruit.in",
+  "website": "https://wadhwaniai.org",
+  "roles": [
+   "Machine Learning Scientist",
+   "Machine Learning Analyst"
+  ]
+ },
+ "RemoteStar": {
+  "host": "remotestar-team.freshteam.com",
+  "website": "https://www.remotestar.io",
+  "roles": [
+   "Staff Software Engineer",
+   "Senior AI Engineer, LLM and Agentic Workflows"
+  ]
+ },
+ "Urban Ridge Supplies": {
+  "host": "jobs.urbanridgesupplies.com",
+  "website": "https://jobs.urbanridgesupplies.com/",
+  "roles": [
+   "Data Engineer, FP&A"
+  ]
+ },
+ "NextGen Healthcare": {
+  "host": "nextgen.wd5.myworkdayjobs.com",
+  "website": "https://www.nextgen.com",
+  "roles": [
+   "Senior Staff Engineer, Software Development",
+   "Software Development Architect",
+   "Senior Engineer II, Enterprise AI Platform"
+  ]
+ },
+ "Motive": {
+  "host": "luminegrp.wd3.myworkdayjobs.com",
+  "website": "https://gomotive.com",
+  "roles": [
+   "Database Developer"
+  ]
+ },
+ "Remolity": {
+  "host": "join.com",
+  "website": "https://remolite.com/",
+  "roles": [
+   "Generative AI Engineer"
+  ]
+ },
+ "Persist Bio": {
+  "host": "join.com",
+  "website": "https://persistbio.ai/",
+  "roles": [
+   "Machine Learning Scientist"
+  ]
+ },
+ "Webindia Inc": {
+  "host": "webindiainc.zohorecruit.in",
+  "website": "https://www.webindiainc.com/",
+  "roles": [
+   "Zoho Developer"
+  ]
+ },
+ "American Express": {
+  "host": "egug.fa.us2.oraclecloud.com",
+  "website": "https://www.americanexpress.com/",
+  "roles": [
+   "Senior Software Engineer I"
+  ]
+ },
+ "Accellor": {
+  "host": "jobs.gem.com",
+  "website": "https://accellor.com",
+  "roles": [
+   "Senior Software Engineer, Java"
+  ]
+ },
+ "BrowserStack": {
+  "host": "browserstack.wd3.myworkdayjobs.com",
+  "website": "https://www.browserstack.com",
+  "roles": [
+   "Software Development Engineer – Customer Engineering, Selenium Automation Testing, Pre-sales and Post-sales"
+  ]
+ },
+ "Veralto": {
+  "host": "veralto.wd1.myworkdayjobs.com",
+  "website": "https://jobs.veralto.com",
+  "roles": [
+   "Principal Machine Learning Engineer",
+   "Senior Machine Learning Engineer",
+   "Principal Data Scientist",
+   "Senior Data Scientist"
+  ]
+ },
+ "Blue Orange Digital": {
+  "host": "careers.blueorange.digital",
+  "website": "https://careers.blueorange.digital/",
+  "roles": [
+   "Forward Deployed Engineer"
+  ]
+ },
+ "Smarter.Codes": {
+  "host": "jobs.smartrecruiters.com",
+  "website": "https://smarter.codes",
+  "roles": [
+   "Full-Stack Engineer"
+  ]
+ },
+ "Chegg Inc.": {
+  "host": "osv-chegg.wd5.myworkdayjobs.com",
+  "website": "https://www.chegg.com",
+  "roles": [
+   "Mobile Engineer 2, Android"
+  ]
+ },
+ "Norstella": {
+  "host": "careers.norstella.com",
+  "website": "https://www.norstella.com",
+  "roles": [
+   "Data Scientist, AI & Life Sciences"
+  ]
+ },
+ "367 Agency": {
+  "host": "367.zohorecruit.in",
+  "website": "https://www.367.agency/",
+  "roles": [
+   "AI Engineer"
+  ]
+ },
+ "Peratera": {
+  "host": "peratera.jobs.personio.com",
+  "website": "https://www.peratera.co.uk/",
+  "roles": [
+   "PHP Developer"
+  ]
+ },
+ "InvestEngine": {
+  "host": "careers.investengine.com",
+  "website": "https://careers.investengine.com/",
+  "roles": [
+   "Senior Backend Engineer – Pensions & Transfers, Python"
+  ]
+ },
+ "GRUNDFOS": {
+  "host": "jobs.grundfos.com",
+  "website": "https://grundfos.com",
+  "roles": [
+   "IS Data Scientist",
+   "Senior Data Scientist"
+  ]
+ },
+ "GE Vernova": {
+  "host": "gevernova.wd5.myworkdayjobs.com",
+  "website": "https://www.gevernova.com",
+  "roles": [
+   "Software Architect"
+  ]
+ },
+ "Labcorp": {
+  "host": "labcorp.wd1.myworkdayjobs.com",
+  "website": "https://www.labcorp.com",
+  "roles": [
+   "Software Development Engineer III"
+  ]
+ },
+ "ESA - Electronic Security Association": {
+  "host": "ehtl.fa.us6.oraclecloud.com",
+  "website": "https://www.esaweb.org",
+  "roles": [
+   "Lead Data Platforms Engineer"
+  ]
+ },
+ "Srijan- A Material+ Company": {
+  "host": "srijantech.hire.trakstar.com",
+  "website": "https://www.srijan.net",
+  "roles": [
+   "AI Engineer"
+  ]
+ },
+ "Synthesized": {
+  "host": "synthesized.teamtailor.com",
+  "website": "https://www.synthesized.io/",
+  "roles": [
+   "Senior SAP Engineer, AI & Integrations"
+  ]
+ },
+ "EVS, Inc.": {
+  "host": "evs.wd108.myworkdayjobs.com",
+  "website": "https://evs-eng.com",
+  "roles": [
+   "AI Solutions Engineer"
+  ]
+ },
+ "Allot": {
+  "host": "www.comeet.com",
+  "website": "https://www.allot.com",
+  "roles": [
+   "Professional Services Engineer"
+  ]
+ },
+ "E Edge Technology PVT. LTD.": {
+  "host": "eedgetechnology.zohorecruit.in",
+  "website": "https://www.eedgetechnology.com/",
+  "roles": [
+   "Full Stack Developer"
+  ]
+ },
+ "C-MORE": {
+  "host": "cmore.factorialhr.pt",
+  "website": "https://cmore-sustainability.com/",
+  "roles": [
+   "Senior AI Engineer"
+  ]
+ },
+ "XTGlobal, Inc.": {
+  "host": "xtglobal.zohorecruit.in",
+  "website": "https://www.xtglobal.com/",
+  "roles": [
+   "Data Engineer"
+  ]
+ },
+ "Space Dinosaurs": {
+  "host": "ats.rippling.com",
+  "website": "https://www.spacedinosaurs.com/",
+  "roles": [
+   "Senior C#/.NET Engineer, Full-Stack, Event Driven"
+  ]
+ },
+ "Chess.com": {
+  "host": "ats.rippling.com",
+  "website": "https://www.chess.com",
+  "roles": [
+   "Software Engineer, ChessKid"
+  ]
+ },
+ "FyerX - Your Trusted Marketing Partner": {
+  "host": "fyerx.zohorecruit.in",
+  "website": "https://fyerx.com",
+  "roles": [
+   "Microsoft Power Platform Developer"
+  ]
+ },
+ "Simbian": {
+  "host": "simbian.zohorecruit.in",
+  "website": "https://simbian.ai",
+  "roles": [
+   "Applied AI Engineer"
+  ]
+ },
+ "Cerence Inc.": {
+  "host": "cerence.wd5.myworkdayjobs.com",
+  "website": "https://www.cerence.com",
+  "roles": [
+   "Senior AI Scientist"
+  ]
+ },
+ "Infor": {
+  "host": "careers.infor.com",
+  "website": "https://www.infor.com/",
+  "roles": [
+   "Associate Software Engineer, Support and Troubleshooting"
+  ]
+ }
+}
